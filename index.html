@@ -1,136 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nono Bites | Baby Food</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+    <title>نونو بايتس | طعم يفرحهم ويطمنك</title>
+    <!-- خطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأنيميشن GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <style>
-        :root { --primary: #0B4F6C; --secondary: #4FA8D8; --accent: #F4E3C5; --bg: #F9FBFC; }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Nunito', sans-serif; background-color: var(--bg); color: #333; overflow-x: hidden; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .logo { height: 60px; }
-        .controls { display: flex; gap: 15px; }
-        button { padding: 10px 20px; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        .btn-lang { background: var(--accent); color: var(--primary); border: 2px solid var(--primary); }
-        .btn-cart { background: var(--primary); color: white; }
-        .hero { display: flex; align-items: center; justify-content: space-between; padding: 50px 5%; min-height: 70vh; }
-        .hero-text h1 { color: var(--primary); font-size: 3rem; margin-bottom: 15px; }
-        .hero-text p { font-size: 1.2rem; color: #666; margin-bottom: 25px; max-width: 500px; }
-        .hero-img img { width: 100%; max-width: 400px; filter: drop-shadow(0 15px 20px rgba(0,0,0,0.1)); }
-        .products { padding: 50px 5%; background: white; text-align: center; }
-        .products h2 { color: var(--primary); margin-bottom: 30px; font-size: 2rem; }
-        .grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
-        .card { background: var(--bg); padding: 20px; border-radius: 20px; width: 250px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; }
-        .card:hover { transform: translateY(-10px); }
-        .card img { width: 100%; max-width: 150px; }
-        .card h3 { margin: 10px 0; color: var(--primary); }
-        .card .price { color: var(--secondary); font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; }
-        .cart-panel { position: fixed; top: 0; right: -350px; width: 300px; height: 100%; background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); padding: 20px; transition: 0.3s; z-index: 100; }
-        .cart-panel.open { right: 0; }
-        .cart-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
-        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        body[dir="rtl"] { font-family: 'Tajawal', sans-serif; }
-        body[dir="rtl"] .hero { flex-direction: row-reverse; }
-        body[dir="rtl"] .cart-panel { right: auto; left: -350px; }
-        body[dir="rtl"] .cart-panel.open { left: 0; }
-    </style>
+    <!-- ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- شاشة التحميل -->
+    <div id="loader">
+        <img src="mascot.png" alt="Loading">
+        <p>جاري التحميل...</p>
+    </div>
+
+    <!-- الهيدر -->
     <header>
-        <img src="logo.png" alt="Logo" class="logo">
-        <div class="controls">
-            <button class="btn-lang" onclick="toggleLang()" id="langBtn">العربية</button>
-            <button class="btn-cart" onclick="toggleCart()">السلة (<span id="cartCount">0</span>)</button>
+        <div class="logo">
+            <img src="logo.png" alt="نونو بايتس">
+        </div>
+        <nav id="mainNav">
+            <a href="#" onclick="showPage('home')" class="active">الرئيسية</a>
+            <a href="#" onclick="showPage('products')">المنتجات</a>
+            <a href="#" onclick="showPage('nutrition')">دليل التغذية</a>
+            <a href="#" onclick="showPage('about')">من نحن</a>
+            <a href="#" onclick="showPage('contact')">اتصل بنا</a>
+        </nav>
+        <div class="header-actions">
+            <button id="langSwitch" onclick="toggleLang()">EN</button>
+            <button id="cartBtn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="hero-text">
-            <h1 id="title">طعام صحي لأطفال سعداء</h1>
-            <p id="desc">اكتشف ألذ أنواع المهروس الطبيعية 100% من الفواكه والخضروات. صنعت بحب لصغارك.</p>
-        </div>
-        <div class="hero-img">
-            <img src="mascot.png" alt="Mascot" id="mascot">
-        </div>
-    </section>
-
-    <section class="products">
-        <h2 id="prodTitle">منتجاتنا</h2>
-        <div class="grid">
-            <div class="card">
-                <img src="product1.png" alt="Product 1">
-                <h3>تفاح وموز</h3>
-                <p class="price">4.99$</p>
-                <button class="btn-cart" onclick="addToCart('تفاح وموز', 4.99)">أضف للسلة</button>
+    <!-- المحتوى (الصفحات) -->
+    <main>
+        <!-- الصفحة الرئيسية -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <div class="hero-text">
+                    <h1>طعام صحي لأطفال سعداء</h1>
+                    <p>اكتشف ألذ أنواع المهروس الطبيعية 100% من الفواكه والخضروات. صنعت بحب لصغارك.</p>
+                    <button class="btn-primary" onclick="showPage('products')">تسوق الآن</button>
+                </div>
+                <div class="hero-img">
+                    <img src="mascot.png" alt="نونو بايتس" id="mascot">
+                </div>
             </div>
-            <div class="card">
-                <img src="product2.png" alt="Product 2">
-                <h3>خضروات مشكلة</h3>
-                <p class="price">5.49$</p>
-                <button class="btn-cart" onclick="addToCart('خضروات مشكلة', 5.49)">أضف للسلة</button>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="cart-panel" id="cartPanel">
+        <!-- صفحة المنتجات -->
+        <section id="page-products" class="page">
+            <h2>منتجاتنا</h2>
+            <div class="products-grid">
+                <!-- المنتج 1 -->
+                <div class="product-card">
+                    <img src="product1.png" alt="تفاح وموز">
+                    <h3>تفاح وموز</h3>
+                    <p class="price">4.99$</p>
+                    <span class="age-tag">من 6 شهور</span>
+                    <button onclick="addToCart('تفاح وموز', 4.99)">أضف للسلة</button>
+                </div>
+                <!-- المنتج 2 -->
+                <div class="product-card">
+                    <img src="product2.png" alt="خضروات مشكلة">
+                    <h3>خضروات مشكلة</h3>
+                    <p class="price">5.49$</p>
+                    <span class="age-tag">من 8 شهور</span>
+                    <button onclick="addToCart('خضروات مشكلة', 5.49)">أضف للسلة</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة من نحن (باستخدام النص بتاعك) -->
+        <section id="page-about" class="page">
+            <h2>من نحن | نونو بايتس</h2>
+            <div class="about-content">
+                <p><strong>نونو بايتس</strong> علامة تجارية متخصصة في تقديم وجبات طبيعية وصحية وآمنة للأطفال من عمر 6 أشهر إلى سنة، باستخدام مكونات عالية الجودة لتوفير تغذية متوازنة تناسب مراحل نموهم الأولى.</p>
+                <p>بنهدف لتوفير وجبات متنوعة وسهلة الاستخدام وبأسعار مناسبة، تساعد الأمهات على تقديم تغذية صحية وموثوقة لأطفالهن، ونساهم في بناء عادات غذائية صحية منذ الصغر.</p>
+                <h3>رؤيتنا:</h3>
+                <p>أن نكون الاختيار المفضل للأمهات الباحثات عن وجبات صحية وآمنة ومتنوعة لأطفالهن، ونساهم في بناء عادات غذائية صحية منذ الصغر.</p>
+                <h3>رسالتنا:</h3>
+                <p>نسعى إلى تقديم وجبات طبيعية وصحية وآمنة ومتنوعة للأطفال من عمر 6 أشهر إلى سنة باستخدام مكونات عالية الجودة وبأسعار مناسبة ومنتجات موثوقة وسهلة الاستخدام مع الحرص على توفير تغذية متوازنة تلبي احتياجاتهم في مراحل نموهم الأولى.</p>
+                <h3>قيمنا:</h3>
+                <ul>
+                    <li><strong>الجودة والأمان:</strong> الحرص على تقديم منتجات آمنة وعالية الجودة من خلال اختيار مكونات مناسبة للأطفال والالتزام بمعايير التصنيع والتخزين.</li>
+                    <li><strong>الثقة والشفافية:</strong> بناء علاقة قائمة على الثقة مع الأمهات من خلال الوضوح في عرض المكونات والقيم الغذائية والمعلومات الخاصة بالمنتجات.</li>
+                    <li><strong>الاهتمام بالطفل:</strong> وضع احتياجات الطفل وسلامته في مقدمة الأولويات، مع مراعاة مراحل نموه ومتطلباته الغذائية المختلفة.</li>
+                    <li><strong>المسؤولية والابتكار:</strong> تحمل المسؤولية تجاه صحة الأطفال ووعي الأمهات، مع تطوير منتجات متنوعة تلبي احتياجات الأطفال وتوفر للأمهات حلولًا غذائية عملية.</li>
+                </ul>
+                <p class="slogan">نونو بايتس.. طعم يفرحهم ويطمنك.</p>
+            </div>
+        </section>
+
+        <!-- صفحة اتصل بنا -->
+        <section id="page-contact" class="page">
+            <h2>اتصل بنا</h2>
+            <p>نسعد بتواصلكم معنا! يمكنكم مراسلتنا عبر البريد الإلكتروني أو الواتساب.</p>
+            <!-- فورم وهمي -->
+            <form class="contact-form">
+                <input type="text" placeholder="الاسم">
+                <input type="email" placeholder="البريد الإلكتروني">
+                <textarea placeholder="رسالتك"></textarea>
+                <button type="button">إرسال</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- سلة المشتريات الجانبية -->
+    <div id="cartSidebar" class="cart-sidebar">
         <div class="cart-header">
-            <h2>السلة</h2>
-            <button onclick="toggleCart()" style="background:none; font-size:20px;">X</button>
+            <h2>سلة المشتريات</h2>
+            <button onclick="toggleCart()">X</button>
         </div>
         <div id="cartItems"></div>
-        <hr style="margin: 15px 0;">
-        <h3>الإجمالي: <span id="cartTotal">0</span>$</h3>
+        <div class="cart-footer">
+            <h3>الإجمالي: <span id="cartTotal">0</span>$</h3>
+            <button class="btn-primary" style="width:100%">إتمام الطلب (Checkout)</button>
+        </div>
     </div>
 
-    <script>
-        let isArabic = true;
-        function toggleLang() {
-            isArabic = !isArabic;
-            const body = document.body;
-            const btn = document.getElementById('langBtn');
-            if(isArabic) {
-                body.setAttribute('dir', 'rtl');
-                btn.innerText = 'English';
-                document.getElementById('title').innerText = 'طعام صحي لأطفال سعداء';
-                document.getElementById('desc').innerText = 'اكتشف ألذ أنواع المهروس الطبيعية 100% من الفواكه والخضروات.';
-                document.getElementById('prodTitle').innerText = 'منتجاتنا';
-            } else {
-                body.setAttribute('dir', 'ltr');
-                btn.innerText = 'العربية';
-                document.getElementById('title').innerText = 'Healthy Food for Happy Babies';
-                document.getElementById('desc').innerText = 'Discover our delicious, 100% natural fruit and vegetable purees.';
-                document.getElementById('prodTitle').innerText = 'Our Products';
-            }
-        }
-        let cart = [];
-        function addToCart(name, price) {
-            cart.push({ name, price });
-            updateCartUI();
-            gsap.fromTo("#mascot", { rotation: -10 }, { rotation: 10, duration: 0.1, yoyo: true, repeat: 3 });
-        }
-        function updateCartUI() {
-            const itemsDiv = document.getElementById('cartItems');
-            const count = document.getElementById('cartCount');
-            const total = document.getElementById('cartTotal');
-            itemsDiv.innerHTML = '';
-            let sum = 0;
-            cart.forEach((item) => {
-                sum += item.price;
-                itemsDiv.innerHTML += `<div class="cart-item"><span>${item.name}</span><span>${item.price}$</span></div>`;
-            });
-            count.innerText = cart.length;
-            total.innerText = sum.toFixed(2);
-        }
-        function toggleCart() {
-            document.getElementById('cartPanel').classList.toggle('open');
-        }
-        window.onload = () => {
-            gsap.from("#mascot", { duration: 1.5, y: 100, opacity: 0, ease: "bounce.out" });
-            gsap.to("#mascot", { duration: 2, y: -15, repeat: -1, yoyo: true, ease: "power1.inOut", delay: 1.5 });
-        };
-    </script>
+    <!-- إشعارات -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="main.js"></script>
 </body>
-                                                                     </html>
+</html>
