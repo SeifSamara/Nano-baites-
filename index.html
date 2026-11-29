@@ -23,7 +23,6 @@
             color: var(--text);
             overflow-x: hidden;
         }
-        /* --- شاشة التحميل --- */
         #loader {
             position: fixed; inset: 0; background: var(--bg); z-index: 9999;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -32,7 +31,6 @@
         #loader img { width: 100px; animation: bounce 1s infinite alternate; }
         @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
 
-        /* --- الهيدر --- */
         header {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px 5%; background: var(--white); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
@@ -54,12 +52,10 @@
         button:hover { transform: scale(1.05); }
         .btn-cart { background: var(--primary); color: var(--white); }
 
-        /* --- الصفحات --- */
         .page { display: none; padding: 40px 5%; min-height: 80vh; }
         .page.active { display: block; animation: fadeIn 0.5s; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* --- الرئيسية --- */
         .hero { display: flex; align-items: center; justify-content: space-between; min-height: 60vh; flex-wrap: wrap; gap: 20px; }
         .hero-text h1 { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
         .hero-text p { font-size: 1.2rem; color: #666; margin-bottom: 25px; max-width: 500px; }
@@ -67,7 +63,6 @@
         .btn-primary { background: var(--primary); color: var(--white); padding: 12px 30px; border-radius: 30px; font-size: 1.1rem; border: none; cursor: pointer; }
         .btn-primary:hover { background: var(--secondary); }
 
-        /* --- المنتجات --- */
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
         .product-card {
             background: var(--white); padding: 20px; border-radius: 20px; text-align: center;
@@ -79,12 +74,10 @@
         .price { color: var(--secondary); font-weight: 800; font-size: 1.2rem; margin-bottom: 5px; }
         .age-tag { background: var(--accent); color: var(--primary); padding: 3px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 10px; }
 
-        /* --- فلاتر البحث --- */
         .filter-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
         .filter-bar input { padding: 10px; border-radius: 20px; border: 2px solid #ddd; font-family: inherit; width: 250px; }
         .filter-bar button.active-filter { background: var(--secondary); color: white; }
 
-        /* --- تفاصيل المنتج --- */
         .product-details { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; align-items: flex-start; background: white; padding: 30px; border-radius: 20px; max-width: 900px; margin: 0 auto; }
         .product-details img { width: 300px; max-width: 100%; border-radius: 20px; }
         .details-text { flex: 1; min-width: 250px; }
@@ -92,24 +85,20 @@
         .qty-control { display: flex; align-items: center; gap: 15px; margin: 20px 0; }
         .qty-control button { padding: 5px 15px; font-size: 1.2rem; }
 
-        /* --- من نحن --- */
         .about-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
         .about-content h3 { color: var(--secondary); margin: 20px 0 10px; }
         .about-content ul { padding-right: 20px; }
         .about-content li { margin-bottom: 10px; }
         .slogan { text-align: center; font-size: 1.5rem; color: var(--primary); margin-top: 30px; font-weight: bold; }
 
-        /* --- اتصل بنا --- */
         .contact-form { max-width: 500px; margin: 20px auto; display: flex; flex-direction: column; gap: 10px; }
         .contact-form input, .contact-form textarea { padding: 12px; border: 2px solid #eee; border-radius: 10px; font-family: inherit; }
         .contact-form textarea { height: 100px; resize: vertical; }
 
-        /* --- دليل التغذية --- */
         .nutrition-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
         .nutrition-content h3 { color: var(--secondary); margin: 20px 0 10px; }
         .nutrition-content ul { padding-right: 20px; margin-bottom: 20px; }
 
-        /* --- السلة الجانبية --- */
         .cart-sidebar {
             position: fixed; top: 0; right: -350px; width: 300px; height: 100%;
             background: var(--white); box-shadow: -2px 0 10px rgba(0,0,0,0.1);
@@ -123,11 +112,9 @@
         .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
         .cart-footer { border-top: 2px solid #eee; padding-top: 20px; }
 
-        /* --- الإشعارات --- */
         .toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3000; }
         .toast { background: var(--primary); color: white; padding: 10px 20px; border-radius: 10px; margin-bottom: 10px; animation: fadeIn 0.3s; }
 
-        /* --- زرار الرجوع لفوق --- */
         #backToTop {
             position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
             border-radius: 50%; background: var(--primary); color: white; font-size: 20px;
@@ -136,12 +123,10 @@
         }
         body[dir="rtl"] #backToTop { right: auto; left: 20px; }
 
-        /* --- Newsletter --- */
         .newsletter { text-align: center; padding: 40px 5%; background: var(--accent); border-radius: 20px; margin-top: 40px; }
         .newsletter input { padding: 10px; border-radius: 20px; border: none; width: 250px; font-family: inherit; margin-bottom: 10px; }
         .newsletter button { border-radius: 20px; padding: 10px 20px; }
 
-        /* --- الموبايل --- */
         @media (max-width: 768px) {
             .hero { flex-direction: column; text-align: center; }
             .hero-text h1 { font-size: 2rem; }
@@ -158,22 +143,20 @@
 </head>
 <body>
 
-    <!-- شاشة التحميل -->
     <div id="loader">
         <img src="mascot.png" alt="Loading">
         <p>جاري التحميل...</p>
     </div>
 
-    <!-- الهيدر -->
     <header>
         <div class="logo"><img src="logo.png" alt="نونو بايتس"></div>
         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
         <nav id="mainNav">
-            <a onclick="showPage('home', this)" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-            <a onclick="showPage('products', this)" data-ar="المنتجات" data-en="Products">المنتجات</a>
-            <a onclick="showPage('nutrition', this)" data-ar="دليل التغذية" data-en="Nutrition">دليل التغذية</a>
-            <a onclick="showPage('about', this)" data-ar="من نحن" data-en="About Us">من نحن</a>
-            <a onclick="showPage('contact', this)" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+            <a onclick="showPage('home', this)" class="active">الرئيسية</a>
+            <a onclick="showPage('products', this)">المنتجات</a>
+            <a onclick="showPage('nutrition', this)">دليل التغذية</a>
+            <a onclick="showPage('about', this)">من نحن</a>
+            <a onclick="showPage('contact', this)">اتصل بنا</a>
         </nav>
         <div class="header-actions">
             <button id="langSwitch" onclick="toggleLang()">EN</button>
@@ -181,9 +164,7 @@
         </div>
     </header>
 
-    <!-- المحتوى -->
     <main>
-        <!-- الرئيسية -->
         <section id="page-home" class="page active">
             <div class="hero">
                 <div class="hero-text">
@@ -203,7 +184,6 @@
             </div>
         </section>
 
-        <!-- المنتجات -->
         <section id="page-products" class="page">
             <h2 id="prodTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">منتجاتنا</h2>
             <div class="filter-bar">
@@ -215,18 +195,15 @@
             <div class="products-grid" id="productsGrid"></div>
         </section>
 
-        <!-- تفاصيل المنتج -->
         <section id="page-details" class="page">
             <div class="product-details" id="detailsContainer"></div>
         </section>
 
-        <!-- دليل التغذية -->
         <section id="page-nutrition" class="page">
             <h2 id="nutTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">دليل التغذية</h2>
             <div class="nutrition-content">
                 <h3>مراحل تغذية الطفل:</h3>
-                <ul>
-                    <li><strong>من 4 إلى 6 أشهر:</strong> البدء بتقديم الأطعمة المهروسة البسيطة مثل الأرز والخضروات.</li>
+            
                     <li><strong>من 6 إلى 8 أشهر:</strong> إدخال الفواكه والبروتينات الخفيفة.</li>
                     <li><strong>من 8 إلى 12 شهراً:</strong> زيادة التنوع وتقديم الأطعمة الطرية.</li>
                 </ul>
@@ -236,7 +213,6 @@
             </div>
         </section>
 
-        <!-- من نحن -->
         <section id="page-about" class="page">
             <h2 id="aboutTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">من نحن | نونو بايتس</h2>
             <div class="about-content">
@@ -257,7 +233,6 @@
             </div>
         </section>
 
-        <!-- اتصل بنا -->
         <section id="page-contact" class="page">
             <h2 id="contactTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">اتصل بنا</h2>
             <form class="contact-form">
@@ -269,7 +244,6 @@
         </section>
     </main>
 
-    <!-- السلة -->
     <div id="cartSidebar" class="cart-sidebar">
         <div class="cart-header">
             <h2 id="cartTitle">سلة المشتريات</h2>
@@ -277,30 +251,31 @@
         </div>
         <div id="cartItems"></div>
         <div class="cart-footer">
-            <h3 id="totalText">الإجمالي: <span id="cartTotal">0</span>$</h3>
+            <h3 id="totalText">الإجمالي: <span id="cartTotal">0</span></h3>
             <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="checkout()" id="checkoutBtn">إتمام الطلب</button>
         </div>
     </div>
 
-    <!-- زر الرجوع -->
     <button id="backToTop" onclick="window.scrollTo(0,0)">↑</button>
-
-    <!-- إشعارات -->
     <div id="toastContainer" class="toast-container"></div>
 
     <script>
-        // --- 1. البيانات (المنتجات) ---
         const productsData = [
-            { id: 1, nameAr: 'تفاح وموز', nameEn: 'Apple & Banana', price: 4.99, ageAr: 'من 6 شهور', ageEn: '6+ Months', cat: 'fruit', img: 'product1.png', descAr: 'مزيج طبيعي من التفاح والموز الطازج.', descEn: 'A natural blend of fresh apples and bananas.', ingAr: 'تفاح طازج، موز طازج، ماء.', ingEn: 'Fresh Apple, Fresh Banana, Water.' },
-            { id: 2, nameAr: 'خضروات مشكلة', nameEn: 'Mixed Veggies', price: 5.49, ageAr: 'من 8 شهور', ageEn: '8+ Months', cat: 'veg', img: 'product2.png', descAr: 'خضروات طازجة مهروسة للأطفال.', descEn: 'Fresh pureed vegetables for babies.', ingAr: 'جزر، بطاطا، كوسة، ماء.', ingEn: 'Carrot, Potato, Zucchini, Water.' }
+            { id: 1, nameAr: 'تفاح وموز', nameEn: 'Apple & Banana', priceAr: 150, priceEn: 150, ageAr: 'من 6 شهور', ageEn: '6+ Months', cat: 'fruit', img: 'product1.png', descAr: 'مزيج طبيعي من التفاح والموز الطازج.', descEn: 'A natural blend of fresh apples and bananas.', ingAr: 'تفاح طازج، موز طازج، ماء.', ingEn: 'Fresh Apple, Fresh Banana, Water.' },
+            { id: 2, nameAr: 'خضروات مشكلة', nameEn: 'Mixed Veggies', priceAr: 175, priceEn: 175, ageAr: 'من 8 شهور', ageEn: '8+ Months', cat: 'veg', img: 'product2.png', descAr: 'خضروات طازجة مهروسة للأطفال.', descEn: 'Fresh pureed vegetables for babies.', ingAr: 'جزر، بطاطا، كوسة، ماء.', ingEn: 'Carrot, Potato, Zucchini, Water.' }
         ];
 
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
         let currentLang = 'ar';
         let currentFilter = 'all';
         let currentSearch = '';
+        let detailQty = 1;
 
-        // --- 2. شاشة التحميل والأنيميشن ---
+        // هنا السر: العملة بقت ثابتة "ج.م" مهما كانت اللغة
+        function getCurrency() { return ' ج.م'; }
+        function getPrice(p) { return currentLang === 'ar' ? p.priceAr : p.priceEn; }
+        function getName(p) { return currentLang === 'ar' ? p.nameAr : p.nameEn; }
+
         window.onload = () => {
             setTimeout(() => {
                 document.getElementById('loader').style.opacity = '0';
@@ -318,23 +293,17 @@
             }
         }
 
-        // --- 3. التنقل ---
         function showPage(pageId, element) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(`page-${pageId}`).classList.add('active');
-            
             document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
             if (element) element.classList.add('active');
-            
             if(window.innerWidth < 769) document.getElementById('mainNav').classList.remove('mobile-active');
             window.scrollTo(0,0);
         }
 
-        function toggleMenu() {
-            document.getElementById('mainNav').classList.toggle('mobile-active');
-        }
+        function toggleMenu() { document.getElementById('mainNav').classList.toggle('mobile-active'); }
 
-        // --- 4. اللغة ---
         function toggleLang() {
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
             const body = document.body;
@@ -389,14 +358,12 @@
             updateCartUI();
         }
 
-        // --- 5. عرض المنتجات والفلترة ---
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
             grid.innerHTML = '';
-            
             const filtered = productsData.filter(p => {
                 const matchCat = currentFilter === 'all' || p.cat === currentFilter;
-                const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
+                const name = getName(p);
                 const matchSearch = name.toLowerCase().includes(currentSearch.toLowerCase());
                 return matchCat && matchSearch;
             });
@@ -407,14 +374,12 @@
             }
 
             filtered.forEach(p => {
-                const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
-                const age = currentLang === 'ar' ? p.ageAr : p.ageEn;
                 grid.innerHTML += `
                     <div class="product-card" onclick="openDetails(${p.id})">
-                        <img src="${p.img}" alt="${name}">
-                        <h3>${name}</h3>
-                        <p class="price">$${p.price}</p>
-                        <span class="age-tag">${age}</span>
+                        <img src="${p.img}" alt="${getName(p)}">
+                        <h3>${getName(p)}</h3>
+                        <p class="price">${getPrice(p)}${getCurrency()}</p>
+                        <span class="age-tag">${currentLang === 'ar' ? p.ageAr : p.ageEn}</span>
                         <br>
                         <button class="btn-primary" onclick="event.stopPropagation(); addToCart(${p.id}, 1)">${currentLang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}</button>
                     </div>
@@ -422,10 +387,7 @@
             });
         }
 
-        function filterProducts() {
-            currentSearch = document.getElementById('searchInput').value;
-            renderProducts();
-        }
+        function filterProducts() { currentSearch = document.getElementById('searchInput').value; renderProducts(); }
 
         function filterCategory(cat, btn) {
             document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active-filter'));
@@ -434,26 +396,19 @@
             renderProducts();
         }
 
-        // --- 6. تفاصيل المنتج ---
-        let detailQty = 1;
         function openDetails(id) {
             const p = productsData.find(item => item.id === id);
             const container = document.getElementById('detailsContainer');
-            const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
-            const desc = currentLang === 'ar' ? p.descAr : p.descEn;
-            const ing = currentLang === 'ar' ? p.ingAr : p.ingEn;
-            const age = currentLang === 'ar' ? p.ageAr : p.ageEn;
-            
             detailQty = 1;
             container.innerHTML = `
-                <img src="${p.img}" alt="${name}">
+                <img src="${p.img}" alt="${getName(p)}">
                 <div class="details-text">
-                    <h2>${name}</h2>
-                    <p>${desc}</p>
-                    <p class="price" style="font-size:1.5rem;">$${p.price}</p>
-                    <span class="age-tag">${age}</span>
+                    <h2>${getName(p)}</h2>
+                    <p>${currentLang === 'ar' ? p.descAr : p.descEn}</p>
+                    <p class="price" style="font-size:1.5rem;">${getPrice(p)}${getCurrency()}</p>
+                    <span class="age-tag">${currentLang === 'ar' ? p.ageAr : p.ageEn}</span>
                     <h4 style="margin-top:15px;">${currentLang === 'ar' ? 'المكونات:' : 'Ingredients:'}</h4>
-                    <p>${ing}</p>
+                    <p>${currentLang === 'ar' ? p.ingAr : p.ingEn}</p>
                     <div class="qty-control">
                         <button onclick="changeQty(-1)">-</button>
                         <span id="detailQty">1</span>
@@ -470,16 +425,14 @@
             document.getElementById('detailQty').innerText = detailQty;
         }
 
-        // --- 7. السلة ---
         function addToCart(id, qty) {
             const p = productsData.find(item => item.id === id);
-            const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
             for(let i=0; i<qty; i++) {
-                cart.push({ id: p.id, name: name, price: p.price });
+                cart.push({ id: p.id, name: getName(p), price: getPrice(p) });
             }
             localStorage.setItem('cart', JSON.stringify(cart));
             updateCartUI();
-            showToast(currentLang === 'ar' ? `تمت إضافة ${name} إلى السلة!` : `${name} added to cart!`);
+            showToast(currentLang === 'ar' ? `تمت إضافة ${getName(p)} إلى السلة!` : `${getName(p)} added to cart!`);
             if(typeof gsap !== 'undefined') gsap.fromTo("#mascot", { rotation: -10 }, { rotation: 10, duration: 0.1, yoyo: true, repeat: 3 });
         }
 
@@ -494,10 +447,10 @@
                 sum += item.price;
                 items.innerHTML += `<div class="cart-item">
                     <span>${item.name}</span>
-                    <span>${item.price}$ <button onclick="removeFromCart(${index})" style="background:red; color:white; padding:2px 5px; font-size:10px;">X</button></span>
+                    <span>${item.price}${getCurrency()} <button onclick="removeFromCart(${index})" style="background:red; color:white; padding:2px 5px; font-size:10px;">X</button></span>
                 </div>`;
             });
-            total.innerText = sum.toFixed(2);
+            total.innerText = sum.toFixed(2) + getCurrency();
             if(cart.length === 0) items.innerHTML = currentLang === 'ar' ? '<p style="text-align:center; color:#999;">السلة فارغة</p>' : '<p style="text-align:center; color:#999;">Cart is empty</p>';
         }
 
@@ -521,7 +474,6 @@
             toggleCart();
         }
 
-        // --- 8. الإشعارات والرجوع لفوق ---
         function showToast(message) {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
