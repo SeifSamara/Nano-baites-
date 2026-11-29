@@ -410,11 +410,11 @@
                 const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
                 const age = currentLang === 'ar' ? p.ageAr : p.ageEn;
                 grid.innerHTML += `
-                    <div class="product-card" onclick="openDetails({p.id})">
-                        <img src="{p.img}" alt="{name}">
-                        <h3>{name}</h3>
-                        <p class="price">{p.price}</p>
-                        <span class="age-tag">{age}</span>
+                    <div class="product-card" onclick="openDetails(${p.id})">
+                        <img src="${p.img}" alt="${name}">
+                        <h3>${name}</h3>
+                        <p class="price">$${p.price}</p>
+                        <span class="age-tag">${age}</span>
                         <br>
                         <button class="btn-primary" onclick="event.stopPropagation(); addToCart(${p.id}, 1)">${currentLang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}</button>
                     </div>
@@ -450,10 +450,10 @@
                 <div class="details-text">
                     <h2>${name}</h2>
                     <p>${desc}</p>
-                    <p class="price" style="font-size:1.5rem;">{p.price}</p>
-                    <span class="age-tag">{age}</span>
-                    <h4 style="margin-top:15px;">{currentLang === 'ar' ? 'المكونات:' : 'Ingredients:'}</h4>
-                    <p>{ing}</p>
+                    <p class="price" style="font-size:1.5rem;">$${p.price}</p>
+                    <span class="age-tag">${age}</span>
+                    <h4 style="margin-top:15px;">${currentLang === 'ar' ? 'المكونات:' : 'Ingredients:'}</h4>
+                    <p>${ing}</p>
                     <div class="qty-control">
                         <button onclick="changeQty(-1)">-</button>
                         <span id="detailQty">1</span>
@@ -494,7 +494,7 @@
                 sum += item.price;
                 items.innerHTML += `<div class="cart-item">
                     <span>${item.name}</span>
-                    <span>${item.price}$ <button onclick="removeFromCart({index})" style="background:red; color:white; padding:2px 5px; font-size:10px;">X</button></span>
+                    <span>${item.price}$ <button onclick="removeFromCart(${index})" style="background:red; color:white; padding:2px 5px; font-size:10px;">X</button></span>
                 </div>`;
             });
             total.innerText = sum.toFixed(2);
