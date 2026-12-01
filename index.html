@@ -1,493 +1,1259 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نونو بايتس | طعم يفرحهم ويطمنك</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <style>
-        :root {
-            --primary: #0B4F6C;
-            --secondary: #4FA8D8;
-            --accent: #F4E3C5;
-            --bg: #F9FBFC;
-            --text: #333;
-            --white: #fff;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
-        #loader {
-            position: fixed; inset: 0; background: var(--bg); z-index: 9999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.5s;
-        }
-        #loader img { width: 100px; animation: bounce 1s infinite alternate; }
-        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نونو بايتس | طعم يفرحهم ويطمنك</title>
+<meta name="description" content="نونو بايتس - وجبات بودر طبيعية 100% من الفاكهة والخضار للأطفال من 6 شهور. مكونات بسيطة، بدون سكر مضاف، وتوصيل لكل المحافظات.">
+<meta property="og:title" content="نونو بايتس | طعم يفرحهم ويطمنك">
+<meta property="og:description" content="وجبات بودر طبيعية للأطفال من الفاكهة والخضار">
+<meta property="og:image" content="https://nonobites.pages.dev/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+:root {
+    --primary: #0B4F6C;
+    --secondary: #4FA8D8;
+    --accent: #F4E3C5;
+    --bg: #F9FBFC;
+    --text: #333;
+    --white: #fff;
+    --success: #25D366;
+    --danger: #E74C3C;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
 
-        header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 5%; background: var(--white); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            position: sticky; top: 0; z-index: 1000; flex-wrap: wrap;
-        }
-        .logo img { height: 50px; }
-        nav { display: flex; gap: 15px; flex-wrap: wrap; }
-        nav a {
-            text-decoration: none; color: var(--primary); font-weight: 700;
-            padding: 5px 10px; cursor: pointer; transition: 0.3s;
-        }
-        nav a:hover, nav a.active { color: var(--secondary); border-bottom: 2px solid var(--secondary); }
-        .header-actions { display: flex; gap: 10px; align-items: center; }
-        button {
-            padding: 8px 15px; border: none; border-radius: 20px;
-            font-family: inherit; font-weight: bold; cursor: pointer;
-            background: var(--accent); color: var(--primary); transition: 0.3s;
-        }
-        button:hover { transform: scale(1.05); }
-        .btn-cart { background: var(--primary); color: var(--white); }
+/* ============ LOADER ============ */
+#loader {
+    position: fixed; inset: 0; background: var(--bg); z-index: 9999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: opacity 0.5s;
+}
+#loader.hidden { opacity: 0; pointer-events: none; }
+.loader-mascot {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--primary); display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; animation: bounce 1s infinite alternate;
+}
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
 
-        .page { display: none; padding: 40px 5%; min-height: 80vh; }
-        .page.active { display: block; animation: fadeIn 0.5s; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+/* ============ HEADER ============ */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; background: var(--white); box-shadow: var(--shadow);
+    position: sticky; top: 0; z-index: 1000; flex-wrap: wrap; gap: 10px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--primary); font-size: 1.3rem; cursor: pointer; }
+.logo-icon {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--primary);
+    color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+nav { display: flex; gap: 5px; flex-wrap: wrap; }
+nav a {
+    text-decoration: none; color: var(--primary); font-weight: 700;
+    padding: 8px 12px; cursor: pointer; transition: 0.3s; border-radius: 8px;
+    font-size: 0.95rem;
+}
+nav a:hover, nav a.active { color: var(--white); background: var(--primary); }
+.header-actions { display: flex; gap: 10px; align-items: center; }
+button {
+    padding: 10px 18px; border: none; border-radius: 25px;
+    font-family: inherit; font-weight: bold; cursor: pointer;
+    background: var(--accent); color: var(--primary); transition: 0.3s;
+    font-size: 0.9rem;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.btn-cart { background: var(--primary); color: var(--white); position: relative; }
+.cart-badge {
+    position: absolute; top: -5px; left: -5px; background: var(--danger);
+    color: white; border-radius: 50%; width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+}
+.menu-toggle { display: none; font-size: 1.5rem; background: none; padding: 5px; }
+@media (max-width: 900px) {
+    nav { display: none; width: 100%; flex-direction: column; }
+    nav.mobile-active { display: flex; }
+    .menu-toggle { display: block; }
+    .logo span { font-size: 1rem; }
+}
 
-        .hero { display: flex; align-items: center; justify-content: space-between; min-height: 60vh; flex-wrap: wrap; gap: 20px; }
-        .hero-text h1 { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
-        .hero-text p { font-size: 1.2rem; color: #666; margin-bottom: 25px; max-width: 500px; }
-        .hero-img img { width: 100%; max-width: 350px; filter: drop-shadow(0 15px 20px rgba(0,0,0,0.1)); }
-        .btn-primary { background: var(--primary); color: var(--white); padding: 12px 30px; border-radius: 30px; font-size: 1.1rem; border: none; cursor: pointer; }
-        .btn-primary:hover { background: var(--secondary); }
+/* ============ PAGES ============ */
+.page { display: none; padding: 40px 5%; min-height: 70vh; }
+.page.active { display: block; animation: fadeIn 0.4s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
-        .product-card {
-            background: var(--white); padding: 20px; border-radius: 20px; text-align: center;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer;
-        }
-        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .product-card img { width: 100%; max-width: 150px; margin-bottom: 10px; }
-        .product-card h3 { color: var(--primary); margin-bottom: 5px; }
-        .price { color: var(--secondary); font-weight: 800; font-size: 1.2rem; margin-bottom: 5px; }
-        .age-tag { background: var(--accent); color: var(--primary); padding: 3px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+/* ============ HERO ============ */
+.hero {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 55vh; flex-wrap: wrap; gap: 40px; padding: 20px 0;
+}
+.hero-text { flex: 1; min-width: 300px; }
+.hero-text h1 { font-size: 3rem; color: var(--primary); margin-bottom: 15px; line-height: 1.2; font-weight: 900; }
+.hero-text p { font-size: 1.2rem; color: #666; margin-bottom: 25px; max-width: 500px; }
+.hero-badge {
+    display: inline-block; background: var(--accent); color: var(--primary);
+    padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; margin-bottom: 15px;
+}
+.hero-img { flex: 1; display: flex; justify-content: center; min-width: 250px; }
+.hero-mascot {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; box-shadow: 0 20px 40px rgba(11,79,108,0.3);
+}
+.btn-primary {
+    background: var(--primary); color: var(--white); padding: 14px 32px;
+    border-radius: 30px; font-size: 1.05rem; border: none; cursor: pointer;
+    font-weight: 700; transition: 0.3s;
+}
+.btn-primary:hover { background: var(--secondary); transform: translateY(-3px); }
+.btn-whatsapp {
+    background: var(--success); color: white; padding: 14px 32px;
+    border-radius: 30px; font-size: 1.05rem; border: none; cursor: pointer;
+    font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-whatsapp:hover { background: #1eb858; }
 
-        .filter-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-        .filter-bar input { padding: 10px; border-radius: 20px; border: 2px solid #ddd; font-family: inherit; width: 250px; }
-        .filter-bar button.active-filter { background: var(--secondary); color: white; }
+/* ============ TRUST BAR ============ */
+.trust-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px; padding: 25px; background: white; border-radius: 20px;
+    box-shadow: var(--shadow); margin: 30px 0;
+}
+.trust-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px;
+    border-right: 3px solid var(--secondary); font-weight: 600; font-size: 0.95rem;
+}
+.trust-item:last-child { border-right: none; }
+.trust-icon { font-size: 1.5rem; }
 
-        .product-details { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; align-items: flex-start; background: white; padding: 30px; border-radius: 20px; max-width: 900px; margin: 0 auto; }
-        .product-details img { width: 300px; max-width: 100%; border-radius: 20px; }
-        .details-text { flex: 1; min-width: 250px; }
-        .details-text h2 { color: var(--primary); margin-bottom: 10px; }
-        .qty-control { display: flex; align-items: center; gap: 15px; margin: 20px 0; }
-        .qty-control button { padding: 5px 15px; font-size: 1.2rem; }
+/* ============ SECTION TITLES ============ */
+.section-title {
+    text-align: center; color: var(--primary); margin-bottom: 15px;
+    font-size: 2.2rem; font-weight: 900;
+}
+.section-subtitle {
+    text-align: center; color: #777; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;
+}
+.section-badge {
+    text-align: center; margin-bottom: 10px;
+}
+.section-badge span {
+    display: inline-block; background: var(--accent); color: var(--primary);
+    padding: 5px 15px; border-radius: 15px; font-size: 0.85rem; font-weight: 700;
+}
 
-        .about-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
-        .about-content h3 { color: var(--secondary); margin: 20px 0 10px; }
-        .about-content ul { padding-right: 20px; }
-        .about-content li { margin-bottom: 10px; }
-        .slogan { text-align: center; font-size: 1.5rem; color: var(--primary); margin-top: 30px; font-weight: bold; }
+/* ============ PRODUCTS ============ */
+.products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px; margin-top: 20px;
+}
+.product-card {
+    background: var(--white); padding: 20px; border-radius: 20px; text-align: center;
+    box-shadow: var(--shadow); transition: 0.3s; display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
+.product-emoji {
+    width: 100px; height: 100px; margin: 0 auto 15px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #f9f4e8);
+    display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+}
+.product-card h3 { color: var(--primary); margin-bottom: 5px; font-size: 1.15rem; }
+.product-ingredients { color: #888; font-size: 0.85rem; margin-bottom: 10px; }
+.price-row { display: flex; justify-content: center; gap: 15px; margin: 10px 0; }
+.price-option {
+    background: var(--bg); padding: 6px 12px; border-radius: 10px; font-size: 0.85rem;
+}
+.price-option strong { color: var(--secondary); display: block; font-size: 1rem; }
+.price-option span { color: #999; font-size: 0.75rem; }
+.product-actions { display: flex; gap: 8px; margin-top: auto; }
+.product-actions button { flex: 1; padding: 10px; font-size: 0.85rem; }
+.btn-sm-primary { background: var(--primary); color: white; }
+.btn-sm-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
 
-        .contact-form { max-width: 500px; margin: 20px auto; display: flex; flex-direction: column; gap: 10px; }
-        .contact-form input, .contact-form textarea { padding: 12px; border: 2px solid #eee; border-radius: 10px; font-family: inherit; }
-        .contact-form textarea { height: 100px; resize: vertical; }
+/* ============ FILTER BAR ============ */
+.filter-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-bar input {
+    padding: 12px 18px; border-radius: 25px; border: 2px solid #e0e0e0;
+    font-family: inherit; width: 260px; font-size: 0.95rem;
+}
+.filter-bar input:focus { outline: none; border-color: var(--secondary); }
+.filter-bar button { padding: 10px 20px; }
+.filter-bar button.active-filter { background: var(--secondary); color: white; }
 
-        .nutrition-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
-        .nutrition-content h3 { color: var(--secondary); margin: 20px 0 10px; }
-        .nutrition-content ul { padding-right: 20px; margin-bottom: 20px; }
+/* ============ TESTIMONIALS ============ */
+.testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; margin-top: 20px;
+}
+.testimonial-card {
+    background: white; padding: 25px; border-radius: 20px;
+    box-shadow: var(--shadow); position: relative;
+}
+.testimonial-card::before {
+    content: '"'; position: absolute; top: 10px; right: 20px;
+    font-size: 4rem; color: var(--accent); font-family: serif; line-height: 1;
+}
+.testimonial-stars { color: #FFB800; margin-bottom: 10px; font-size: 1.1rem; }
+.testimonial-text { color: #555; margin-bottom: 15px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 10px; }
+.author-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--secondary);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+}
+.author-info strong { color: var(--primary); display: block; font-size: 0.9rem; }
+.author-info span { color: #999; font-size: 0.8rem; }
 
-        .cart-sidebar {
-            position: fixed; top: 0; right: -350px; width: 300px; height: 100%;
-            background: var(--white); box-shadow: -2px 0 10px rgba(0,0,0,0.1);
-            z-index: 2000; padding: 20px; transition: 0.3s; display: flex; flex-direction: column;
-        }
-        body[dir="rtl"] .cart-sidebar { right: auto; left: -350px; }
-        .cart-sidebar.open { right: 0; }
-        body[dir="rtl"] .cart-sidebar.open { left: 0; }
-        .cart-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
-        #cartItems { flex: 1; overflow-y: auto; }
-        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        .cart-footer { border-top: 2px solid #eee; padding-top: 20px; }
+/* ============ SIZE COMPARISON ============ */
+.size-comparison {
+    background: white; border-radius: 20px; padding: 30px; box-shadow: var(--shadow); margin-top: 20px;
+}
+.comparison-table { width: 100%; border-collapse: collapse; }
+.comparison-table th {
+    background: var(--primary); color: white; padding: 15px; text-align: right;
+    font-size: 0.95rem;
+}
+.comparison-table th:first-child { border-radius: 0 12px 0 0; }
+.comparison-table th:last-child { border-radius: 12px 0 0 0; }
+.comparison-table td { padding: 15px; border-bottom: 1px solid #f0f0f0; }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table tr:hover { background: var(--bg); }
+.best-value {
+    background: var(--accent) !important; font-weight: bold;
+}
+.best-value::after {
+    content: ' ⭐ أفضل قيمة'; font-size: 0.75rem; color: var(--primary);
+}
 
-        .toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3000; }
-        .toast { background: var(--primary); color: white; padding: 10px 20px; border-radius: 10px; margin-bottom: 10px; animation: fadeIn 0.3s; }
+/* ============ CALCULATOR ============ */
+.calculator {
+    background: linear-gradient(135deg, var(--primary), #0d6c94);
+    color: white; border-radius: 20px; padding: 35px; margin-top: 30px;
+    box-shadow: 0 10px 30px rgba(11,79,108,0.3);
+}
+.calculator h3 { margin-bottom: 20px; font-size: 1.5rem; }
+.calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.calc-form label { display: block; margin-bottom: 5px; font-size: 0.9rem; opacity: 0.9; }
+.calc-form select, .calc-form input {
+    width: 100%; padding: 12px; border-radius: 10px; border: none;
+    font-family: inherit; font-size: 1rem;
+}
+.calc-result {
+    background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px;
+    text-align: center; font-size: 1.1rem;
+}
+.calc-result strong { font-size: 1.5rem; color: var(--accent); display: block; margin-top: 5px; }
+@media (max-width: 600px) { .calc-form { grid-template-columns: 1fr; } }
 
-        #backToTop {
-            position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
-            border-radius: 50%; background: var(--primary); color: white; font-size: 20px;
-            display: none; justify-content: center; align-items: center; z-index: 1500;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; border: none;
-        }
-        body[dir="rtl"] #backToTop { right: auto; left: 20px; }
+/* ============ BUNDLES ============ */
+.bundles-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 30px;
+}
+.bundle-card {
+    background: white; border-radius: 20px; padding: 25px; box-shadow: var(--shadow);
+    position: relative; border: 3px solid transparent; transition: 0.3s;
+}
+.bundle-card.featured {
+    border-color: var(--secondary); transform: scale(1.03);
+}
+.bundle-badge {
+    position: absolute; top: -12px; right: 20px; background: var(--secondary);
+    color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.8rem; font-weight: bold;
+}
+.bundle-card h4 { color: var(--primary); font-size: 1.3rem; margin-bottom: 10px; }
+.bundle-price { font-size: 2rem; color: var(--primary); font-weight: 900; margin: 15px 0; }
+.bundle-price small { font-size: 1rem; color: #999; text-decoration: line-through; margin-right: 10px; }
+.bundle-features { list-style: none; margin: 15px 0; }
+.bundle-features li { padding: 6px 0; color: #555; font-size: 0.9rem; }
+.bundle-features li::before { content: '✓ '; color: var(--success); font-weight: bold; }
 
-        .newsletter { text-align: center; padding: 40px 5%; background: var(--accent); border-radius: 20px; margin-top: 40px; }
-        .newsletter input { padding: 10px; border-radius: 20px; border: none; width: 250px; font-family: inherit; margin-bottom: 10px; }
-        .newsletter button { border-radius: 20px; padding: 10px 20px; }
+/* ============ PRODUCT DETAILS ============ */
+.product-details {
+    display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+    align-items: flex-start; background: white; padding: 40px;
+    border-radius: 20px; max-width: 900px; margin: 0 auto; box-shadow: var(--shadow);
+}
+.product-details .product-emoji { width: 200px; height: 200px; font-size: 6rem; }
+.details-text { flex: 1; min-width: 280px; }
+.details-text h2 { color: var(--primary); margin-bottom: 10px; font-size: 1.8rem; }
+.qty-control {
+    display: flex; align-items: center; gap: 15px; margin: 20px 0;
+    background: var(--bg); padding: 10px; border-radius: 15px; width: fit-content;
+}
+.qty-control button { padding: 8px 18px; font-size: 1.2rem; background: var(--primary); color: white; }
+.qty-control span { font-weight: bold; font-size: 1.2rem; min-width: 30px; text-align: center; }
+.size-selector { display: flex; gap: 10px; margin: 15px 0; flex-wrap: wrap; }
+.size-option {
+    padding: 12px 20px; border: 2px solid #ddd; border-radius: 12px;
+    cursor: pointer; transition: 0.3s; text-align: center; background: white;
+}
+.size-option.active { border-color: var(--primary); background: var(--accent); }
+.size-option strong { display: block; color: var(--primary); }
+.size-option span { font-size: 0.85rem; color: #888; }
 
-        @media (max-width: 768px) {
-            .hero { flex-direction: column; text-align: center; }
-            .hero-text h1 { font-size: 2rem; }
-            .hero-text p { margin: 0 auto 20px; }
-            nav { display: none; width: 100%; }
-            nav.mobile-active { display: flex; flex-direction: column; text-align: center; margin-top: 10px; gap: 10px; }
-            .menu-toggle { display: block; font-size: 1.5rem; background: none; color: var(--primary); padding: 0; border: none; }
-            .product-details { flex-direction: column; align-items: center; text-align: center; }
-        }
-        @media (min-width: 769px) {
-            .menu-toggle { display: none; }
-        }
-    </style>
+/* ============ NUTRITION ============ */
+.nutrition-content { max-width: 800px; margin: 0 auto; line-height: 1.9; }
+.nutrition-content h3 { color: var(--secondary); margin: 25px 0 10px; font-size: 1.3rem; }
+.nutrition-content ul { padding-right: 25px; margin-bottom: 20px; }
+.nutrition-content li { margin-bottom: 10px; }
+.info-note {
+    background: var(--accent); padding: 15px 20px; border-radius: 12px;
+    border-right: 4px solid var(--primary); margin: 20px 0; font-size: 0.95rem;
+}
+
+/* ============ ABOUT ============ */
+.about-content { max-width: 800px; margin: 0 auto; line-height: 1.9; }
+.about-content h3 { color: var(--secondary); margin: 25px 0 10px; font-size: 1.3rem; }
+.about-content ul { padding-right: 25px; }
+.about-content li { margin-bottom: 12px; }
+.value-card {
+    background: white; padding: 20px; border-radius: 15px; margin-bottom: 15px;
+    box-shadow: var(--shadow); border-right: 4px solid var(--secondary);
+}
+
+/* ============ CONTACT ============ */
+.contact-form {
+    max-width: 500px; margin: 20px auto; display: flex; flex-direction: column; gap: 12px;
+    background: white; padding: 30px; border-radius: 20px; box-shadow: var(--shadow);
+}
+.contact-form input, .contact-form textarea {
+    padding: 14px; border: 2px solid #eee; border-radius: 12px;
+    font-family: inherit; font-size: 1rem;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none; border-color: var(--secondary);
+}
+.contact-form textarea { height: 120px; resize: vertical; }
+.contact-info {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px; margin-top: 30px; max-width: 800px; margin-left: auto; margin-right: auto;
+}
+.contact-card {
+    background: white; padding: 25px; border-radius: 15px; text-align: center;
+    box-shadow: var(--shadow);
+}
+.contact-card-icon { font-size: 2.5rem; margin-bottom: 10px; }
+.contact-card h4 { color: var(--primary); margin-bottom: 5px; }
+.contact-card p { color: #666; font-size: 0.9rem; }
+
+/* ============ FAQ ============ */
+.faq-list { max-width: 800px; margin: 20px auto; }
+.faq-item {
+    background: white; border-radius: 15px; margin-bottom: 12px;
+    box-shadow: var(--shadow); overflow: hidden;
+}
+.faq-question {
+    padding: 20px; cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; font-weight: bold; color: var(--primary);
+    transition: background 0.3s;
+}
+.faq-question:hover { background: var(--bg); }
+.faq-question::after { content: '+'; font-size: 1.5rem; transition: transform 0.3s; }
+.faq-item.open .faq-question::after { transform: rotate(45deg); }
+.faq-answer {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    padding: 0 20px; color: #666;
+}
+.faq-item.open .faq-answer { max-height: 300px; padding: 0 20px 20px; }
+
+/* ============ CART SIDEBAR ============ */
+.cart-sidebar {
+    position: fixed; top: 0; right: -400px; width: 350px; height: 100%;
+    background: var(--white); box-shadow: -2px 0 20px rgba(0,0,0,0.15);
+    z-index: 2000; padding: 20px; transition: right 0.3s;
+    display: flex; flex-direction: column; max-width: 100%;
+}
+.cart-sidebar.open { right: 0; }
+.cart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #eee;
+}
+#cartItems { flex: 1; overflow-y: auto; }
+.cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 15px; gap: 10px;
+}
+.cart-item-info { flex: 1; }
+.cart-item-info strong { color: var(--primary); display: block; font-size: 0.95rem; }
+.cart-item-info small { color: #999; font-size: 0.8rem; }
+.cart-item-price { font-weight: bold; color: var(--secondary); }
+.remove-btn {
+    background: var(--danger); color: white; padding: 4px 8px;
+    font-size: 0.8rem; border-radius: 6px;
+}
+.cart-footer { border-top: 2px solid #eee; padding-top: 20px; }
+.empty-cart { text-align: center; color: #999; padding: 40px 20px; }
+.empty-cart-icon { font-size: 3rem; margin-bottom: 10px; }
+
+/* ============ WHATSAPP FLOAT ============ */
+.whatsapp-float {
+    position: fixed; bottom: 25px; left: 25px; width: 60px; height: 60px;
+    background: var(--success); border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-size: 1.8rem;
+    color: white; cursor: pointer; z-index: 1500; box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+    transition: 0.3s; text-decoration: none;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+
+/* ============ BACK TO TOP ============ */
+#backToTop {
+    position: fixed; bottom: 25px; right: 25px; width: 50px; height: 50px;
+    border-radius: 50%; background: var(--primary); color: white; font-size: 20px;
+    display: none; justify-content: center; align-items: center; z-index: 1500;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; border: none;
+}
+#backToTop.show { display: flex; }
+
+/* ============ NEWSLETTER ============ */
+.newsletter {
+    text-align: center; padding: 40px 5%; background: linear-gradient(135deg, var(--accent), #f9f4e8);
+    border-radius: 20px; margin-top: 40px;
+}
+.newsletter input {
+    padding: 14px 20px; border-radius: 25px; border: 2px solid white;
+    width: 280px; font-family: inherit; margin-bottom: 10px; font-size: 1rem;
+}
+.newsletter input:focus { outline: none; border-color: var(--secondary); }
+@media (max-width: 500px) {
+    .newsletter input { width: 100%; }
+}
+
+/* ============ TOAST ============ */
+.toast-container {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+    z-index: 3000; display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.toast {
+    background: var(--primary); color: white; padding: 14px 24px;
+    border-radius: 12px; animation: slideUp 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    font-weight: 600; max-width: 90vw; text-align: center;
+}
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============ OVERLAY ============ */
+.overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1500;
+    display: none;
+}
+.overlay.show { display: block; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .hero { flex-direction: column; text-align: center; min-height: auto; }
+    .hero-text h1 { font-size: 2rem; }
+    .hero-text p { margin: 0 auto 20px; }
+    .hero-mascot { width: 200px; height: 200px; font-size: 5rem; }
+    .section-title { font-size: 1.6rem; }
+    .page { padding: 30px 4%; }
+    .product-details { flex-direction: column; align-items: center; text-align: center; padding: 25px; }
+    .product-details .product-emoji { width: 150px; height: 150px; font-size: 4rem; }
+    .whatsapp-float { width: 55px; height: 55px; font-size: 1.6rem; bottom: 20px; left: 20px; }
+    #backToTop { width: 45px; height: 45px; bottom: 20px; right: 20px; }
+    .comparison-table th, .comparison-table td { padding: 10px; font-size: 0.85rem; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .bundle-card.featured { transform: none; }
+}
+</style>
 </head>
 <body>
 
-    <div id="loader">
-        <img src="mascot.png" alt="Loading">
-        <p>جاري التحميل...</p>
+<!-- ============ LOADER ============ -->
+<div id="loader">
+    <div class="loader-mascot">🍎</div>
+    <p style="margin-top:15px; color:var(--primary); font-weight:bold;">جاري التحميل...</p>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header>
+    <div class="logo" onclick="showPage('home', document.querySelector('nav a'))">
+        <div class="logo-icon">🍎</div>
+        <span>نونو بايتس</span>
     </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav id="mainNav">
+        <a onclick="showPage('home', this)" class="active">الرئيسية</a>
+        <a onclick="showPage('products', this)">المنتجات</a>
+        <a onclick="showPage('bundles', this)">الباقات</a>
+        <a onclick="showPage('nutrition', this)">دليل التغذية</a>
+        <a onclick="showPage('about', this)">من نحن</a>
+        <a onclick="showPage('faq', this)">أسئلة شائعة</a>
+        <a onclick="showPage('contact', this)">اتصل بنا</a>
+    </nav>
+    <div class="header-actions">
+        <button class="btn-cart" onclick="toggleCart()" aria-label="فتح السلة">
+            🛒 <span class="cart-badge" id="cartCount">0</span>
+        </button>
+    </div>
+</header>
 
-    <header>
-        <div class="logo"><img src="logo.png" alt="نونو بايتس"></div>
-        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-        <nav id="mainNav">
-            <a onclick="showPage('home', this)" class="active">الرئيسية</a>
-            <a onclick="showPage('products', this)">المنتجات</a>
-            <a onclick="showPage('nutrition', this)">دليل التغذية</a>
-            <a onclick="showPage('about', this)">من نحن</a>
-            <a onclick="showPage('contact', this)">اتصل بنا</a>
-        </nav>
-        <div class="header-actions">
-            <button id="langSwitch" onclick="toggleLang()">EN</button>
-            <button class="btn-cart" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+<main>
+
+<!-- ============ HOME ============ -->
+<section id="page-home" class="page active">
+    <div class="hero">
+        <div class="hero-text">
+            <span class="hero-badge">✨ مكونات طبيعية 100%</span>
+            <h1>طعام صحي لأطفال سعداء</h1>
+            <p>وجبات بودر طبيعية من الفاكهة والخضار، بحب زي ما بتعمل الأم. مكونات بسيطة، بدون سكر مضاف، وطعم يفرّحهم.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" onclick="showPage('products', document.querySelector('nav a:nth-child(2)'))">تسوقي الآن</button>
+                <button class="btn-whatsapp" onclick="openWhatsApp('مرحبا، عايزة أستفسر عن منتجات نونو بايتس')">
+                    💬 اسألي على واتساب
+                </button>
+            </div>
         </div>
-    </header>
-
-    <main>
-        <section id="page-home" class="page active">
-            <div class="hero">
-                <div class="hero-text">
-                    <h1 id="heroTitle">نونو بايتس اختيار يفرحهم ويطمنك</h1>
-                    <p id="heroDesc">اكتشف ألذ أنواع المهروس الطبيعية 100% من الفواكه والخضروات. صنعت بحب لصغارك.</p>
-                    <button class="btn-primary" onclick="showPage('products', this)" id="heroBtn">تسوق الآن</button>
-                </div>
-                <div class="hero-img"><img src="mascot.png" alt="نونو بايتس" id="mascot"></div>
-            </div>
-            <div class="newsletter">
-                <h3 id="newsTitle">اشترك في نشرتنا البريدية</h3>
-                <p id="newsDesc">ليصلك كل جديد عن منتجاتنا ونصائح التغذية.</p>
-                <div style="margin-top:15px;">
-                    <input type="email" placeholder="بريدك الإلكتروني" id="newsInput">
-                    <button class="btn-primary" onclick="alert('تم الاشتراك بنجاح!')" id="newsBtn">اشترك</button>
-                </div>
-            </div>
-        </section>
-
-        <section id="page-products" class="page">
-            <h2 id="prodTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">منتجاتنا</h2>
-            <div class="filter-bar">
-                <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
-                <button onclick="filterCategory('all', this)" class="active-filter" id="btnAll">الكل</button>
-                <button onclick="filterCategory('fruit', this)" id="btnFruit">فواكه</button>
-                <button onclick="filterCategory('veg', this)" id="btnVeg">خضروات</button>
-            </div>
-            <div class="products-grid" id="productsGrid"></div>
-        </section>
-
-        <section id="page-details" class="page">
-            <div class="product-details" id="detailsContainer"></div>
-        </section>
-
-        <section id="page-nutrition" class="page">
-            <h2 id="nutTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">دليل التغذية</h2>
-            <div class="nutrition-content">
-                <h3>مراحل تغذية الطفل:</h3>
-            
-                    <li><strong>من 6 إلى 8 أشهر:</strong> إدخال الفواكه والبروتينات الخفيفة.</li>
-                    <li><strong>من 8 إلى 12 شهراً:</strong> زيادة التنوع وتقديم الأطعمة الطرية.</li>
-                </ul>
-                <h3>فوائد الفواكه والخضروات:</h3>
-                <p>غنية بالفيتامينات والمعادن والألياف التي تساعد على النمو السليم وتعزيز المناعة.</p>
-                <p style="margin-top:20px; font-style:italic; color:#777;">*هذه المعلومات تعليمية عامة ولا تغني عن استشارة طبيب الأطفال.</p>
-            </div>
-        </section>
-
-        <section id="page-about" class="page">
-            <h2 id="aboutTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">من نحن | نونو بايتس</h2>
-            <div class="about-content">
-                <p><strong>نونو بايتس</strong> علامة تجارية متخصصة في تقديم وجبات طبيعية وصحية وآمنة للأطفال من عمر 6 أشهر إلى سنة، باستخدام مكونات عالية الجودة لتوفير تغذية متوازنة تناسب مراحل نموهم الأولى.</p>
-                <p>بنهدف لتوفير وجبات متنوعة وسهلة الاستخدام وبأسعار مناسبة، تساعد الأمهات على تقديم تغذية صحية وموثوقة لأطفالهن، ونساهم في بناء عادات غذائية صحية منذ الصغر.</p>
-                <h3>رؤيتنا:</h3>
-                <p>أن نكون الاختيار المفضل للأمهات الباحثات عن وجبات صحية وآمنة ومتنوعة لأطفالهن، ونساهم في بناء عادات غذائية صحية منذ الصغر.</p>
-                <h3>رسالتنا:</h3>
-                <p>نسعى إلى تقديم وجبات طبيعية وصحية وآمنة ومتنوعة للأطفال من عمر 6 أشهر إلى سنة باستخدام مكونات عالية الجودة وبأسعار مناسبة ومنتجات موثوقة وسهلة الاستخدام مع الحرص على توفير تغذية متوازنة تلبي احتياجاتهم في مراحل نموهم الأولى.</p>
-                <h3>قيمنا:</h3>
-                <ul>
-                    <li><strong>الجودة والأمان:</strong> الحرص على تقديم منتجات آمنة وعالية الجودة من خلال اختيار مكونات مناسبة للأطفال والالتزام بمعايير التصنيع والتخزين.</li>
-                    <li><strong>الثقة والشفافية:</strong> بناء علاقة قائمة على الثقة مع الأمهات من خلال الوضوح في عرض المكونات والقيم الغذائية والمعلومات الخاصة بالمنتجات.</li>
-                    <li><strong>الاهتمام بالطفل:</strong> وضع احتياجات الطفل وسلامته في مقدمة الأولويات، مع مراعاة مراحل نموه ومتطلباته الغذائية المختلفة.</li>
-                    <li><strong>المسؤولية والابتكار:</strong> تحمل المسؤولية تجاه صحة الأطفال ووعي الأمهات، مع تطوير منتجات متنوعة تلبي احتياجات الأطفال وتوفر للأمهات حلولًا غذائية عملية.</li>
-                </ul>
-                <p class="slogan">نونو بايتس.. طعم يفرحهم ويطمنك.</p>
-            </div>
-        </section>
-
-        <section id="page-contact" class="page">
-            <h2 id="contactTitle" style="text-align:center; color:var(--primary); margin-bottom:20px;">اتصل بنا</h2>
-            <form class="contact-form">
-                <input type="text" placeholder="الاسم" id="formName">
-                <input type="email" placeholder="البريد الإلكتروني" id="formEmail">
-                <textarea placeholder="رسالتك" id="formMsg"></textarea>
-                <button type="button" class="btn-primary" onclick="alert('تم إرسال رسالتك بنجاح!')" id="formBtn">إرسال</button>
-            </form>
-        </section>
-    </main>
-
-    <div id="cartSidebar" class="cart-sidebar">
-        <div class="cart-header">
-            <h2 id="cartTitle">سلة المشتريات</h2>
-            <button onclick="toggleCart()">X</button>
-        </div>
-        <div id="cartItems"></div>
-        <div class="cart-footer">
-            <h3 id="totalText">الإجمالي: <span id="cartTotal">0</span></h3>
-            <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="checkout()" id="checkoutBtn">إتمام الطلب</button>
+        <div class="hero-img">
+            <div class="hero-mascot" id="mascot">🍎</div>
         </div>
     </div>
 
-    <button id="backToTop" onclick="window.scrollTo(0,0)">↑</button>
-    <div id="toastContainer" class="toast-container"></div>
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-item"><span class="trust-icon">🌿</span> 100% طبيعي</div>
+        <div class="trust-item"><span class="trust-icon">🚫</span> بدون سكر مضاف</div>
+        <div class="trust-item"><span class="trust-icon">🚚</span> توصيل لكل المحافظات</div>
+        <div class="trust-item"><span class="trust-icon">💬</span> دعم على واتساب</div>
+    </div>
 
-    <script>
-        const productsData = [
-            { id: 1, nameAr: 'تفاح وموز', nameEn: 'Apple & Banana', priceAr: 150, priceEn: 150, ageAr: 'من 6 شهور', ageEn: '6+ Months', cat: 'fruit', img: 'product1.png', descAr: 'مزيج طبيعي من التفاح والموز الطازج.', descEn: 'A natural blend of fresh apples and bananas.', ingAr: 'تفاح طازج، موز طازج، ماء.', ingEn: 'Fresh Apple, Fresh Banana, Water.' },
-            { id: 2, nameAr: 'خضروات مشكلة', nameEn: 'Mixed Veggies', priceAr: 175, priceEn: 175, ageAr: 'من 8 شهور', ageEn: '8+ Months', cat: 'veg', img: 'product2.png', descAr: 'خضروات طازجة مهروسة للأطفال.', descEn: 'Fresh pureed vegetables for babies.', ingAr: 'جزر، بطاطا، كوسة، ماء.', ingEn: 'Carrot, Potato, Zucchini, Water.' }
-        ];
-
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-        let currentLang = 'ar';
-        let currentFilter = 'all';
-        let currentSearch = '';
-        let detailQty = 1;
-
-        // هنا السر: العملة بقت ثابتة "ج.م" مهما كانت اللغة
-        function getCurrency() { return ' ج.م'; }
-        function getPrice(p) { return currentLang === 'ar' ? p.priceAr : p.priceEn; }
-        function getName(p) { return currentLang === 'ar' ? p.nameAr : p.nameEn; }
-
-        window.onload = () => {
-            setTimeout(() => {
-                document.getElementById('loader').style.opacity = '0';
-                setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
-                initAnimations();
-            }, 1000);
-            renderProducts();
-            updateCartUI();
-        };
-
-        function initAnimations() {
-            if(typeof gsap !== 'undefined') {
-                gsap.from("#mascot", { duration: 1.5, y: 100, opacity: 0, ease: "bounce.out" });
-                gsap.to("#mascot", { duration: 2, y: -15, repeat: -1, yoyo: true, ease: "power1.inOut", delay: 1.5 });
-            }
-        }
-
-        function showPage(pageId, element) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(`page-${pageId}`).classList.add('active');
-            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-            if (element) element.classList.add('active');
-            if(window.innerWidth < 769) document.getElementById('mainNav').classList.remove('mobile-active');
-            window.scrollTo(0,0);
-        }
-
-        function toggleMenu() { document.getElementById('mainNav').classList.toggle('mobile-active'); }
-
-        function toggleLang() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            const body = document.body;
-            const btn = document.getElementById('langSwitch');
-            
-            if(currentLang === 'ar') {
-                body.setAttribute('dir', 'rtl');
-                body.style.fontFamily = "'Tajawal', sans-serif";
-                btn.innerText = 'EN';
-                document.getElementById('heroTitle').innerText = 'طعام صحي لأطفال سعداء';
-                document.getElementById('heroDesc').innerText = 'اكتشف ألذ أنواع المهروس الطبيعية 100% من الفواكه والخضروات.';
-                document.getElementById('heroBtn').innerText = 'تسوق الآن';
-                document.getElementById('prodTitle').innerText = 'منتجاتنا';
-                document.getElementById('aboutTitle').innerText = 'من نحن | نونو بايتس';
-                document.getElementById('nutTitle').innerText = 'دليل التغذية';
-                document.getElementById('contactTitle').innerText = 'اتصل بنا';
-                document.getElementById('cartTitle').innerText = 'سلة المشتريات';
-                document.getElementById('totalText').innerText = 'الإجمالي: ';
-                document.getElementById('checkoutBtn').innerText = 'إتمام الطلب';
-                document.getElementById('formBtn').innerText = 'إرسال';
-                document.getElementById('newsTitle').innerText = 'اشترك في نشرتنا البريدية';
-                document.getElementById('newsDesc').innerText = 'ليصلك كل جديد عن منتجاتنا ونصائح التغذية.';
-                document.getElementById('newsBtn').innerText = 'اشترك';
-                document.getElementById('searchInput').placeholder = 'ابحث عن منتج...';
-                document.getElementById('btnAll').innerText = 'الكل';
-                document.getElementById('btnFruit').innerText = 'فواكه';
-                document.getElementById('btnVeg').innerText = 'خضروات';
-            } else {
-                body.setAttribute('dir', 'ltr');
-                body.style.fontFamily = "'Nunito', sans-serif";
-                btn.innerText = 'عربي';
-                document.getElementById('heroTitle').innerText = 'Healthy Food for Happy Babies';
-                document.getElementById('heroDesc').innerText = 'Discover our delicious, 100% natural fruit and vegetable purees.';
-                document.getElementById('heroBtn').innerText = 'Shop Now';
-                document.getElementById('prodTitle').innerText = 'Our Products';
-                document.getElementById('aboutTitle').innerText = 'About Us | Nono Bites';
-                document.getElementById('nutTitle').innerText = 'Nutrition Guide';
-                document.getElementById('contactTitle').innerText = 'Contact Us';
-                document.getElementById('cartTitle').innerText = 'Shopping Cart';
-                document.getElementById('totalText').innerText = 'Total: ';
-                document.getElementById('checkoutBtn').innerText = 'Checkout';
-                document.getElementById('formBtn').innerText = 'Send';
-                document.getElementById('newsTitle').innerText = 'Subscribe to our Newsletter';
-                document.getElementById('newsDesc').innerText = 'Get the latest updates and nutrition tips.';
-                document.getElementById('newsBtn').innerText = 'Subscribe';
-                document.getElementById('searchInput').placeholder = 'Search for a product...';
-                document.getElementById('btnAll').innerText = 'All';
-                document.getElementById('btnFruit').innerText = 'Fruits';
-                document.getElementById('btnVeg').innerText = 'Vegetables';
-            }
-            renderProducts(); 
-            updateCartUI();
-        }
-
-        function renderProducts() {
-            const grid = document.getElementById('productsGrid');
-            grid.innerHTML = '';
-            const filtered = productsData.filter(p => {
-                const matchCat = currentFilter === 'all' || p.cat === currentFilter;
-                const name = getName(p);
-                const matchSearch = name.toLowerCase().includes(currentSearch.toLowerCase());
-                return matchCat && matchSearch;
-            });
-
-            if(filtered.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#999;">${currentLang === 'ar' ? 'لا توجد منتجات مطابقة' : 'No products found'}</p>`;
-                return;
-            }
-
-            filtered.forEach(p => {
-                grid.innerHTML += `
-                    <div class="product-card" onclick="openDetails(${p.id})">
-                        <img src="${p.img}" alt="${getName(p)}">
-                        <h3>${getName(p)}</h3>
-                        <p class="price">${getPrice(p)}${getCurrency()}</p>
-                        <span class="age-tag">${currentLang === 'ar' ? p.ageAr : p.ageEn}</span>
-                        <br>
-                        <button class="btn-primary" onclick="event.stopPropagation(); addToCart(${p.id}, 1)">${currentLang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}</button>
-                    </div>
-                `;
-            });
-        }
-
-        function filterProducts() { currentSearch = document.getElementById('searchInput').value; renderProducts(); }
-
-        function filterCategory(cat, btn) {
-            document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active-filter'));
-            btn.classList.add('active-filter');
-            currentFilter = cat;
-            renderProducts();
-        }
-
-        function openDetails(id) {
-            const p = productsData.find(item => item.id === id);
-            const container = document.getElementById('detailsContainer');
-            detailQty = 1;
-            container.innerHTML = `
-                <img src="${p.img}" alt="${getName(p)}">
-                <div class="details-text">
-                    <h2>${getName(p)}</h2>
-                    <p>${currentLang === 'ar' ? p.descAr : p.descEn}</p>
-                    <p class="price" style="font-size:1.5rem;">${getPrice(p)}${getCurrency()}</p>
-                    <span class="age-tag">${currentLang === 'ar' ? p.ageAr : p.ageEn}</span>
-                    <h4 style="margin-top:15px;">${currentLang === 'ar' ? 'المكونات:' : 'Ingredients:'}</h4>
-                    <p>${currentLang === 'ar' ? p.ingAr : p.ingEn}</p>
-                    <div class="qty-control">
-                        <button onclick="changeQty(-1)">-</button>
-                        <span id="detailQty">1</span>
-                        <button onclick="changeQty(1)">+</button>
-                    </div>
-                    <button class="btn-primary" style="width:100%;" onclick="addToCart(${p.id}, detailQty)">${currentLang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}</button>
+    <!-- Testimonials -->
+    <div style="margin-top:50px;">
+        <h2 class="section-title">آراء الأمهات</h2>
+        <p class="section-subtitle">تجارب حقيقية من أمهات جرّبوا نونو بايتس</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"بنتي كانت رافضة الأكل، دلوقتي بتستنى وجبة الموز كل يوم. المكونات بسيطة وأنا مطمنة."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">س</div>
+                    <div class="author-info"><strong>سارة م.</strong><span>القاهرة</span></div>
                 </div>
-            `;
-            showPage('details', null);
-        }
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"أحسن حاجة إنه بدون سكر وبدون حاجات غريبة. ابني عنده حساسية وأول مرة ألاقي حاجة تناسبه."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ن</div>
+                    <div class="author-info"><strong>نهى ع.</strong><span>الإسكندرية</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"العبوة الصغيرة مثالية للسفر. سافرنا وبنتي معاها وجباتها جاهزة. التوصيل كان سريع كمان."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">م</div>
+                    <div class="author-info"><strong>منى ص.</strong><span>الجيزة</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        function changeQty(val) {
-            detailQty = Math.max(1, detailQty + val);
-            document.getElementById('detailQty').innerText = detailQty;
-        }
+    <!-- Calculator -->
+    <div class="calculator">
+        <h3>🧮 حاسبة العبوات</h3>
+        <p style="opacity:0.9; margin-bottom:15px;">اعرفي كام عبوة محتاجة شهريًا لصغيرك</p>
+        <div class="calc-form">
+            <div>
+                <label>عمر الطفل</label>
+                <select id="calcAge">
+                    <option value="1">6-8 شهور (وجبة واحدة)</option>
+                    <option value="2">8-10 شهور (وجبتين)</option>
+                    <option value="3">10-12 شهر (3 وجبات)</option>
+                </select>
+            </div>
+            <div>
+                <label>نوع العبوة المفضل</label>
+                <select id="calcSize">
+                    <option value="small">صغيرة 125 جم</option>
+                    <option value="large">كبيرة 400 جم</option>
+                </select>
+            </div>
+        </div>
+        <div class="calc-result">
+            محتاجة تقريبًا
+            <strong id="calcResult">0 عبوة صغيرة</strong>
+            شهريًا
+        </div>
+        <button class="btn-primary" style="margin-top:15px; width:100%;" onclick="showPage('products', document.querySelector('nav a:nth-child(2)'))">اختاري منتجاتك</button>
+    </div>
 
-        function addToCart(id, qty) {
-            const p = productsData.find(item => item.id === id);
-            for(let i=0; i<qty; i++) {
-                cart.push({ id: p.id, name: getName(p), price: getPrice(p) });
-            }
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartUI();
-            showToast(currentLang === 'ar' ? `تمت إضافة ${getName(p)} إلى السلة!` : `${getName(p)} added to cart!`);
-            if(typeof gsap !== 'undefined') gsap.fromTo("#mascot", { rotation: -10 }, { rotation: 10, duration: 0.1, yoyo: true, repeat: 3 });
-        }
+    <!-- Newsletter -->
+    <div class="newsletter">
+        <h3 style="color:var(--primary); margin-bottom:10px;">اشتركي في نشرتنا البريدية</h3>
+        <p style="color:#666; margin-bottom:15px;">نصائح تغذية وعروض حصرية لصغيرك</p>
+        <div>
+            <input type="email" placeholder="بريدك الإلكتروني" id="newsInput">
+            <button class="btn-primary" onclick="subscribe()">اشتركي</button>
+        </div>
+    </div>
+</section>
 
-        function updateCartUI() {
-            const count = document.getElementById('cartCount');
-            const items = document.getElementById('cartItems');
-            const total = document.getElementById('cartTotal');
-            count.innerText = cart.length;
-            items.innerHTML = '';
-            let sum = 0;
-            cart.forEach((item, index) => {
-                sum += item.price;
-                items.innerHTML += `<div class="cart-item">
-                    <span>${item.name}</span>
-                    <span>${item.price}${getCurrency()} <button onclick="removeFromCart(${index})" style="background:red; color:white; padding:2px 5px; font-size:10px;">X</button></span>
-                </div>`;
-            });
-            total.innerText = sum.toFixed(2) + getCurrency();
-            if(cart.length === 0) items.innerHTML = currentLang === 'ar' ? '<p style="text-align:center; color:#999;">السلة فارغة</p>' : '<p style="text-align:center; color:#999;">Cart is empty</p>';
-        }
+<!-- ============ PRODUCTS ============ -->
+<section id="page-products" class="page">
+    <h2 class="section-title">منتجاتنا</h2>
+    <p class="section-subtitle">فاكهة وخضار طبيعية لصغيرك — اختاري العبوة المناسبة</p>
 
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartUI();
-        }
+    <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="ابحثي عن منتج..." onkeyup="filterProducts()">
+        <button onclick="filterCategory('all', this)" class="active-filter">الكل</button>
+        <button onclick="filterCategory('fruit', this)">فواكه</button>
+        <button onclick="filterCategory('veg', this)">خضروات</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+</section>
 
-        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); }
+<!-- ============ PRODUCT DETAILS ============ -->
+<section id="page-details" class="page">
+    <div class="product-details" id="detailsContainer"></div>
+</section>
 
-        function checkout() {
-            if(cart.length === 0) {
-                showToast(currentLang === 'ar' ? 'السلة فارغة!' : 'Cart is empty!');
-                return;
-            }
-            alert(currentLang === 'ar' ? 'تم استلام طلبك بنجاح! شكراً لك.' : 'Order placed successfully! Thank you.');
-            cart = [];
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartUI();
-            toggleCart();
-        }
+<!-- ============ BUNDLES ============ -->
+<section id="page-bundles" class="page">
+    <h2 class="section-title">الباقات</h2>
+    <p class="section-subtitle">وفّري أكتر لما تشتري باقة — كل باقة فيها تشكيلة مختارة</p>
 
-        function showToast(message) {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerText = message;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
-        }
+    <div class="bundles-grid">
+        <div class="bundle-card">
+            <h4>باقة التجربة</h4>
+            <p style="color:#666; font-size:0.9rem;">3 نكهات صغيرة (125 جم)</p>
+            <div class="bundle-price">145 <small>165</small> ج.م</div>
+            <ul class="bundle-features">
+                <li>3 أنواع مختلفة</li>
+                <li>مثالية للتجربة</li>
+                <li>توفير 20 جنيه</li>
+            </ul>
+            <button class="btn-primary" style="width:100%;" onclick="addBundleToCart('trial')">أضيفي للسلة</button>
+        </div>
+        <div class="bundle-card featured">
+            <span class="bundle-badge">⭐ الأكثر طلبًا</span>
+            <h4>باقة الشهر</h4>
+            <p style="color:#666; font-size:0.9rem;">4 عبوات كبيرة (400 جم)</p>
+            <div class="bundle-price">560 <small>600</small> ج.م</div>
+            <ul class="bundle-features">
+                <li>4 أنواع مختلفة</li>
+                <li>تكفي شهر كامل</li>
+                <li>توفير 40 جنيه</li>
+                <li>توصيل مجاني</li>
+            </ul>
+            <button class="btn-primary" style="width:100%;" onclick="addBundleToCart('month')">أضيفي للسلة</button>
+        </div>
+        <div class="bundle-card">
+            <h4>باقة التنوع</h4>
+            <p style="color:#666; font-size:0.9rem;">6 نكهات صغيرة (125 جم)</p>
+            <div class="bundle-price">290 <small>330</small> ج.م</div>
+            <ul class="bundle-features">
+                <li>6 أنواع مختلفة</li>
+                <li>تجربي كل النكهات</li>
+                <li>توفير 40 جنيه</li>
+            </ul>
+            <button class="btn-primary" style="width:100%;" onclick="addBundleToCart('variety')">أضيفي للسلة</button>
+        </div>
+    </div>
 
-        window.onscroll = function() {
-            const btn = document.getElementById('backToTop');
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) btn.style.display = 'flex';
-            else btn.style.display = 'none';
-        };
-    </script>
+    <!-- Size Comparison -->
+    <div class="size-comparison" style="margin-top:40px;">
+        <h3 style="color:var(--primary); margin-bottom:20px; text-align:center;">مقارنة الأحجام</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>الحجم</th>
+                    <th>عدد الوجبات</th>
+                    <th>مناسب لـ</th>
+                    <th>السعر</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>صغيرة 125 جم</td>
+                    <td>~2-3 وجبات</td>
+                    <td>التجربة والسفر</td>
+                    <td>50-65 ج.م</td>
+                </tr>
+                <tr class="best-value">
+                    <td>كبيرة 400 جم</td>
+                    <td>~8-10 وجبات</td>
+                    <td>الاستخدام اليومي</td>
+                    <td>140-170 ج.م</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ============ NUTRITION ============ -->
+<section id="page-nutrition" class="page">
+    <h2 class="section-title">دليل التغذية</h2>
+    <p class="section-subtitle">كل اللي محتاجة تعرفيه عن تغذية صغيرك في أول سنة</p>
+    <div class="nutrition-content">
+        <h3>📅 مراحل تغذية الطفل</h3>
+        <ul>
+            <li><strong>من 4 إلى 6 أشهر:</strong> البدء بتقديم الأطعمة المهروسة البسيطة بنكهة واحدة (موز، تفاح، جزر).</li>
+            <li><strong>من 6 إلى 8 أشهر:</strong> إدخال مزيج من نكهتين، وإضافة البروتينات الخفيفة.</li>
+            <li><strong>من 8 إلى 12 شهرًا:</strong> زيادة التنوع وتقديم أطعمة طرية مقطعة قطع صغيرة.</li>
+        </ul>
+
+        <h3>🍎 فوائد الفواكه والخضار</h3>
+        <p>غنية بالفيتامينات والمعادن والألياف التي تساعد على النمو السليم وتعزيز المناعة. التنوع في النكهات من سن مبكرة يساعد على تقليل "الطفل الصعب في الأكل" لاحقًا.</p>
+
+        <h3>⚠️ علامات الحساسية</h3>
+        <ul>
+            <li>طفح جلدي أو احمرار حول الفم</li>
+            <li>إسهال أو قيء بعد الأكل</li>
+            <li>انتفاخ أو صعوبة تنفس (حالة طارئة — اطلبي المساعدة فورًا)</li>
+        </ul>
+        <p><strong>نصيحة:</strong> قدّمي نوع جديد كل 3-4 أيام عشان تقدري تحددى لو فيه حساسية.</p>
+
+        <div class="info-note">
+            ⚠️ <strong>مهم:</strong> المعلومات دي تعليمية عامة. استشيري طبيب الأطفال قبل إدخال أي نوع جديد، خاصة لو فيه تاريخ عائلي للحساسية.
+        </div>
+    </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="page-about" class="page">
+    <h2 class="section-title">من نحن</h2>
+    <p class="section-subtitle">حكاية نونو بايتس</p>
+    <div class="about-content">
+        <p><strong>نونو بايتس</strong> علامة تجارية مصرية متخصصة في وجبات بودر طبيعية للأطفال من 6 شهور لسنة. بدأنا بفكرة بسيطة: إيه اللي لو الأم عملته بنفسها هتكون مطمنة؟ مكونات بسيطة، تحضير نضيف، وطعم يفرّح الصغير.</p>
+
+        <div class="value-card">
+            <h3>🎯 رؤيتنا</h3>
+            <p>إننا نكون الاختيار الأول للأمهات اللي بيدوروا على تغذية صحية وآمنة لصغيرهم، ونساعد في بناء عادات غذائية سليمة من أول لقمة.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>💚 رسالتنا</h3>
+            <p>نقدّم وجبات طبيعية ومتنوعة بأسعار مناسبة، بمكونات موثقة، وعبوات عملية تناسب البيت والسفر.</p>
+        </div>
+
+        <h3>قيمنا</h3>
+        <div class="value-card">
+            <strong>الجودة والأمان:</strong> مكونات مختارة بعناية ومعايير تصنيع وتخزين واضحة.
+        </div>
+        <div class="value-card">
+            <strong>الثقة والشفافية:</strong> كل مكون مكتوب بوضوح، وكل سعر ظاهر بدون مفاجآت.
+        </div>
+        <div class="value-card">
+            <strong>الاهتمام بالطفل:</strong> سلامة الصغير أولًا، وكل قرار بيتبني على احتياجاته.
+        </div>
+        <div class="value-card">
+            <strong>المسؤولية والابتكار:</strong> بنطور منتجات جديدة باستمرار بناءً على ملاحظات الأمهات.
+        </div>
+
+        <p style="text-align:center; font-size:1.3rem; color:var(--primary); margin-top:30px; font-weight:bold;">نونو بايتس.. طعم يفرحهم ويطمنك 💚</p>
+    </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="page-faq" class="page">
+    <h2 class="section-title">أسئلة شائعة</h2>
+    <p class="section-subtitle">كل اللي عايزة تعرفيه عن منتجاتنا</p>
+    <div class="faq-list">
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">إزاي أحضّر الوجبة؟</div>
+            <div class="faq-answer">بتتخلط مع ماء دافئ أو لبن حسب التعليمات المكتوبة على العبوة. النسبة المثالية عادة ملعقة بودر لكل 3-4 ملاعق سائل. التفاصيل النهائية هتتأكد قبل الإطلاق.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">أحفظها إزاي؟ وقد إيه صلاحيتها؟</div>
+            <div class="faq-answer">في مكان جاف وبعيد عن الحرارة والرطوبة. بعد الفتح، تقفلي العبوة كويس وتستخدميها خلال 4 أسابيع. الصلاحية قبل الفتح 6-9 شهور (هتتأكد على العبوة).</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">لو عند صغيري حساسية؟</div>
+            <div class="faq-answer">اقري المكونات المكتوبة على كل نوع بدقة. لو فيه تاريخ عائلي للحساسية (من الفول السوداني، الألبان، الجلوتين)، استشيري طبيب الأطفال قبل أي نوع جديد. منتج "قمح بالتفاح" فيه جلوتين.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">فيه سكر مضاف أو مواد حافظة؟</div>
+            <div class="faq-answer">لأ، منتجاتنا بدون سكر مضاف وبدون مواد حافظة. التحلية الطبيعية من الفاكهة نفسها.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">إيه الفرق بين البودر والمهروس الجاهز؟</div>
+            <div class="faq-answer">البودر أخف في الوزن، أطول في الصلاحية، وأسهل في السفر. وأنتِ بتتحكمي في كمية الماء/اللبن عشان توصلي للقوام اللي يناسب صغيرك.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">التوصيل بيغطي إيه؟ وكام مدته؟</div>
+            <div class="faq-answer">التوصيل لكل محافظات مصر. القاهرة والجيزة: 1-2 يوم عمل. باقي المحافظات: 2-4 أيام عمل. التوصيل مجاني للطلبات فوق 300 جنيه.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">أقدر أدفع عند الاستلام؟</div>
+            <div class="faq-answer">أيوه، الدفع عند الاستلام متاح لكل المحافظات. قريبًا هيتضاف الدفع الإلكتروني.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="page-contact" class="page">
+    <h2 class="section-title">اتصل بنا</h2>
+    <p class="section-subtitle">أي سؤال؟ إحنا معاكي</p>
+    <form class="contact-form" onsubmit="sendContact(event)">
+        <input type="text" placeholder="الاسم" id="formName" required>
+        <input type="tel" placeholder="رقم الموبايل" id="formPhone" required>
+        <textarea placeholder="رسالتك" id="formMsg" required></textarea>
+        <button type="submit" class="btn-primary">إرسال الرسالة</button>
+    </form>
+
+    <div class="contact-info">
+        <div class="contact-card">
+            <div class="contact-card-icon">💬</div>
+            <h4>واتساب</h4>
+            <p>الرد خلال دقائق</p>
+            <button class="btn-whatsapp" style="margin-top:10px; padding:8px 16px; font-size:0.85rem;" onclick="openWhatsApp('مرحبا، عايزة أستفسر')">افتحي واتساب</button>
+        </div>
+        <div class="contact-card">
+            <div class="contact-card-icon">📞</div>
+            <h4>اتصال</h4>
+            <p>من 10 صباحًا لـ 8 مساءً</p>
+            <p style="color:var(--primary); font-weight:bold; margin-top:5px;">01000000000</p>
+        </div>
+        <div class="contact-card">
+            <div class="contact-card-icon">🚚</div>
+            <h4>التوصيل</h4>
+            <p>كل محافظات مصر</p>
+            <p style="color:var(--primary); font-weight:bold; margin-top:5px;">مجاني فوق 300 ج.م</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ============ CART SIDEBAR ============ -->
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2 style="color:var(--primary);">سلة المشتريات</h2>
+        <button onclick="toggleCart()" style="background:none; color:var(--primary); font-size:1.5rem; padding:0 10px;">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+        <h3 style="margin-bottom:10px;">الإجمالي: <span id="cartTotal" style="color:var(--secondary);">0 ج.م</span></h3>
+        <button class="btn-whatsapp" style="width:100%; margin-top:10px;" onclick="checkoutWhatsApp()">
+            💬 أرسلي الطلب على واتساب
+        </button>
+        <p style="text-align:center; color:#999; font-size:0.8rem; margin-top:10px;">هتفتح رسالة جاهزة بكل تفاصيل طلبك</p>
+    </div>
+</div>
+
+<!-- ============ OVERLAY ============ -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a href="javascript:void(0)" class="whatsapp-float" onclick="openWhatsApp('مرحبا، عايزة أستفسر عن منتجات نونو بايتس')" aria-label="تواصل واتساب">💬</a>
+
+<!-- ============ BACK TO TOP ============ -->
+<button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<!-- ============ TOAST ============ -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script>
+// ==================== CONFIG ====================
+const WHATSAPP_NUMBER = '201000000000'; // ← غيّر الرقم ده لرقمك الحقيقي
+
+// ==================== PRODUCTS DATA ====================
+const productsData = [
+    // فواكه
+    { id: 1, name: 'موز وتفاح', cat: 'fruit', emoji: '🍌', ing: 'موز، تفاح', priceSmall: 55, priceLarge: 150 },
+    { id: 2, name: 'مانجو وخوخ', cat: 'fruit', emoji: '🥭', ing: 'مانجو، خوخ', priceSmall: 55, priceLarge: 150 },
+    { id: 3, name: 'فراولة وموز', cat: 'fruit', emoji: '🍓', ing: 'فراولة، موز', priceSmall: 55, priceLarge: 150 },
+    { id: 4, name: 'تفاح وكمثرى', cat: 'fruit', emoji: '🍎', ing: 'تفاح، كمثرى', priceSmall: 55, priceLarge: 150 },
+    { id: 5, name: 'مزيج استوائي', cat: 'fruit', emoji: '🥝', ing: 'مانجو، موز، أفوكادو', priceSmall: 65, priceLarge: 170 },
+    { id: 6, name: 'شوفان بالموز', cat: 'fruit', emoji: '🥣', ing: 'شوفان، موز', priceSmall: 55, priceLarge: 150 },
+    { id: 7, name: 'قمح بالتفاح', cat: 'fruit', emoji: '🌾', ing: 'قمح (جلوتين)، تفاح', priceSmall: 55, priceLarge: 150 },
+    // خضار
+    { id: 8, name: 'جزر وبطاطس', cat: 'veg', emoji: '🥕', ing: 'جزر، بطاطس', priceSmall: 50, priceLarge: 140 },
+    { id: 9, name: 'كوسة وبازلاء', cat: 'veg', emoji: '🫛', ing: 'كوسة، بازلاء', priceSmall: 50, priceLarge: 140 },
+    { id: 10, name: 'قرع عسل وبطاطا', cat: 'veg', emoji: '🎃', ing: 'قرع عسل، بطاطا حلوة', priceSmall: 50, priceLarge: 140 },
+    { id: 11, name: 'بروكلي وبطاطس', cat: 'veg', emoji: '🥦', ing: 'بروكلي، بطاطس', priceSmall: 50, priceLarge: 140 },
+    { id: 12, name: 'مزيج الخضروات', cat: 'veg', emoji: '🥗', ing: 'جزر، كوسة، بطاطس', priceSmall: 50, priceLarge: 140 },
+    { id: 13, name: 'بطاطس بالجزر', cat: 'veg', emoji: '🥔', ing: 'بطاطس، جزر', priceSmall: 50, priceLarge: 140 },
+    { id: 14, name: 'دجاج بالخضار', cat: 'veg', emoji: '🍗', ing: 'دجاج مطهو، جزر، كوسة', priceSmall: 65, priceLarge: 170 }
+];
+
+// ==================== STATE ====================
+let cart = JSON.parse(localStorage.getItem('cart_nono')) || [];
+let currentFilter = 'all';
+let currentSearch = '';
+let detailQty = 1;
+let detailSize = 'small';
+
+// ==================== INIT ====================
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+    }, 800);
+    renderProducts();
+    updateCartUI();
+    updateCalculator();
+});
+
+// ==================== ANIMATIONS ====================
+if(typeof gsap !== 'undefined') {
+    gsap.to("#mascot", { duration: 2.5, y: -15, repeat: -1, yoyo: true, ease: "power1.inOut" });
+}
+
+// ==================== NAVIGATION ====================
+function showPage(pageId, element) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const page = document.getElementById(`page-${pageId}`);
+    if (page) page.classList.add('active');
+    
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    if (element && element.tagName === 'A') element.classList.add('active');
+    
+    document.getElementById('mainNav').classList.remove('mobile-active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMenu() {
+    document.getElementById('mainNav').classList.toggle('mobile-active');
+}
+
+// ==================== PRODUCTS ====================
+function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    if (!grid) return;
+    
+    const filtered = productsData.filter(p => {
+        const matchCat = currentFilter === 'all' || p.cat === currentFilter;
+        const matchSearch = p.name.includes(currentSearch) || p.ing.includes(currentSearch);
+        return matchCat && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#999; padding:40px;">لا توجد منتجات مطابقة</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+            <div class="product-emoji" onclick="openDetails(${p.id})" style="cursor:pointer;">${p.emoji}</div>
+            <h3 onclick="openDetails(${p.id})" style="cursor:pointer;">${p.name}</h3>
+            <p class="product-ingredients">${p.ing}</p>
+            <div class="price-row">
+                <div class="price-option">
+                    <strong>${p.priceSmall} ج.م</strong>
+                    <span>125 جم</span>
+                </div>
+                <div class="price-option">
+                    <strong>${p.priceLarge} ج.م</strong>
+                    <span>400 جم</span>
+                </div>
+            </div>
+            <div class="product-actions">
+                <button class="btn-sm-outline" onclick="openDetails(${p.id})">التفاصيل</button>
+                <button class="btn-sm-primary" onclick="addToCart(${p.id}, 'small', 1)">+ للسلة</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterProducts() {
+    currentSearch = document.getElementById('searchInput').value.trim();
+    renderProducts();
+}
+
+function filterCategory(cat, btn) {
+    document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active-filter'));
+    btn.classList.add('active-filter');
+    currentFilter = cat;
+    renderProducts();
+}
+
+// ==================== DETAILS ====================
+function openDetails(id) {
+    const p = productsData.find(item => item.id === id);
+    if (!p) return;
+    
+    detailQty = 1;
+    detailSize = 'small';
+    
+    const container = document.getElementById('detailsContainer');
+    container.innerHTML = `
+        <div class="product-emoji">${p.emoji}</div>
+        <div class="details-text">
+            <h2>${p.name}</h2>
+            <p class="product-ingredients" style="font-size:1rem; margin-bottom:15px;">المكونات: ${p.ing}</p>
+            <p style="margin-bottom:15px;">بودر طبيعي 100% من ${p.ing}، بدون سكر مضاف أو مواد حافظة. مناسب للأطفال من 6 شهور.</p>
+            
+            <h4 style="margin-bottom:10px; color:var(--primary);">اختاري الحجم:</h4>
+            <div class="size-selector">
+                <div class="size-option ${detailSize==='small'?'active':''}" onclick="selectSize('small', this)">
+                    <strong>${p.priceSmall} ج.م</strong>
+                    <span>صغيرة 125 جم</span>
+                </div>
+                <div class="size-option ${detailSize==='large'?'active':''}" onclick="selectSize('large', this)">
+                    <strong>${p.priceLarge} ج.م</strong>
+                    <span>كبيرة 400 جم</span>
+                </div>
+            </div>
+            
+            <div class="qty-control">
+                <button onclick="changeQty(-1)">−</button>
+                <span id="detailQty">1</span>
+                <button onclick="changeQty(1)">+</button>
+            </div>
+            
+            <button class="btn-primary" style="width:100%;" onclick="addToCart(${p.id}, detailSize, detailQty)">
+                أضيفي للسلة
+            </button>
+            
+            <div class="info-note" style="margin-top:20px;">
+                ⚠️ استشيري طبيب الأطفال قبل إدخال أي نوع جديد، خاصة لو فيه تاريخ عائلي للحساسية.
+            </div>
+        </div>
+    `;
+    showPage('details', null);
+}
+
+function selectSize(size, el) {
+    detailSize = size;
+    document.querySelectorAll('.size-option').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function changeQty(val) {
+    detailQty = Math.max(1, detailQty + val);
+    document.getElementById('detailQty').textContent = detailQty;
+}
+
+// ==================== CART ====================
+function addToCart(id, size, qty) {
+    const p = productsData.find(item => item.id === id);
+    if (!p) return;
+    
+    const price = size === 'small' ? p.priceSmall : p.priceLarge;
+    const sizeLabel = size === 'small' ? '125 جم' : '400 جم';
+    const key = `${id}-${size}`;
+    
+    const existing = cart.find(i => i.key === key);
+    if (existing) {
+        existing.qty += qty;
+    } else {
+        cart.push({ key, id, name: p.name, size, sizeLabel, price, qty });
+    }
+    
+    saveCart();
+    updateCartUI();
+    showToast(`تمت إضافة ${p.name} (${sizeLabel}) للسلة ✓`, 'success');
+}
+
+function removeFromCart(key) {
+    cart = cart.filter(i => i.key !== key);
+    saveCart();
+    updateCartUI();
+}
+
+function saveCart() {
+    localStorage.setItem('cart_nono', JSON.stringify(cart));
+}
+
+function updateCartUI() {
+    const count = document.getElementById('cartCount');
+    const items = document.getElementById('cartItems');
+    const total = document.getElementById('cartTotal');
+    
+    const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+    count.textContent = totalQty;
+    count.style.display = totalQty > 0 ? 'flex' : 'none';
+    
+    if (cart.length === 0) {
+        items.innerHTML = `
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <p>السلة فاضية</p>
+                <p style="font-size:0.85rem; margin-top:10px;">اختاري منتجاتك من قسم المنتجات</p>
+            </div>
+        `;
+        total.textContent = '0 ج.م';
+        return;
+    }
+    
+    let sum = 0;
+    items.innerHTML = cart.map(item => {
+        sum += item.price * item.qty;
+        return `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <strong>${item.name}</strong>
+                    <small>${item.sizeLabel} × ${item.qty}</small>
+                </div>
+                <div style="text-align:left;">
+                    <div class="cart-item-price">${item.price * item.qty} ج.م</div>
+                    <button class="remove-btn" onclick="removeFromCart('${item.key}')">حذف</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    total.textContent = sum + ' ج.م';
+}
+
+function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+}
+
+// ==================== CHECKOUT ====================
+function checkoutWhatsApp() {
+    if (cart.length === 0) {
+        showToast('السلة فاضية! اختاري منتجات الأول', 'error');
+        return;
+    }
+    
+    let message = 'مرحبا نونو بايتس، عايزة أطلب:\n\n';
+    let total = 0;
+    
+    cart.forEach((item, i) => {
+        message += `${i+1}. ${item.name} (${item.sizeLabel}) × ${item.qty} = ${item.price * item.qty} ج.م\n`;
+        total += item.price * item.qty;
+    });
+    
+    message += `\nالإجمالي: ${total} ج.م\n\n`;
+    message += 'الاسم: \nالعنوان: \nرقم الموبايل: ';
+    
+    openWhatsApp(message);
+}
+
+function openWhatsApp(text) {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+}
+
+// ==================== BUNDLES ====================
+function addBundleToCart(type) {
+    const bundles = {
+        trial: { name: 'باقة التجربة', price: 145, desc: '3 نكهات صغيرة' },
+        month: { name: 'باقة الشهر', price: 560, desc: '4 عبوات كبيرة' },
+        variety: { name: 'باقة التنوع', price: 290, desc: '6 نكهات صغيرة' }
+    };
+    
+    const b = bundles[type];
+    if (!b) return;
+    
+    const existing = cart.find(i => i.key === `bundle-${type}`);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({
+            key: `bundle-${type}`,
+            id: `bundle-${type}`,
+            name: b.name,
+            size: 'bundle',
+            sizeLabel: b.desc,
+            price: b.price,
+            qty: 1
+        });
+    }
+    
+    saveCart();
+    updateCartUI();
+    showToast(`تمت إضافة ${b.name} للسلة ✓`, 'success');
+    toggleCart();
+}
+
+// ==================== CALCULATOR ====================
+function updateCalculator() {
+    const age = parseInt(document.getElementById('calcAge')?.value || 1);
+    const size = document.getElementById('calcSize')?.value || 'small';
+    
+    const mealsPerDay = age; // 1, 2, or 3
+    const mealsPerMonth = mealsPerDay * 30;
+    
+    let result;
+    if (size === 'small') {
+        // عبوة صغيرة = 2.5 وجبة متوسط
+        result = Math.ceil(mealsPerMonth / 2.5);
+        document.getElementById('calcResult').textContent = `${result} عبوة صغيرة`;
+    } else {
+        // عبوة كبيرة = 9 وجبات متوسط
+        result = Math.ceil(mealsPerMonth / 9);
+        document.getElementById('calcResult').textContent = `${result} عبوة كبيرة`;
+    }
+}
+
+document.addEventListener('change', (e) => {
+    if (e.target.id === 'calcAge' || e.target.id === 'calcSize') {
+        updateCalculator();
+    }
+});
+
+// ==================== FAQ ====================
+function toggleFaq(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+}
+
+// ==================== CONTACT ====================
+function sendContact(e) {
+    e.preventDefault();
+    const name = document.getElementById('formName').value;
+    const phone = document.getElementById('formPhone').value;
+    const msg = document.getElementById('formMsg').value;
+    
+    const text = `مرحبا نونو بايتس،\n\nالاسم: ${name}\nالموبايل: ${phone}\n\nالرسالة: ${msg}`;
+    openWhatsApp(text);
+    showToast('هتفتح رسالة واتساب برسالتك ✓', 'success');
+}
+
+// ==================== NEWSLETTER ====================
+function subscribe() {
+    const input = document.getElementById('newsInput');
+    const email = input.value.trim();
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    if (!regex.test(email)) {
+        showToast('من فضلك اكتبي بريد صحيح', 'error');
+        return;
+    }
+    
+    showToast('تم الاشتراك بنجاح! هنبعتلك أول عرض قريب ✓', 'success');
+    input.value = '';
+    localStorage.setItem('newsletter_nono', email);
+}
+
+// ==================== TOAST ====================
+function showToast(message, type = '') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// ==================== SCROLL ====================
+window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('show');
+    else btn.classList.remove('show');
+});
+
+// ==================== KEYBOARD ====================
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        document.getElementById('cartSidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+});
+</script>
 </body>
 </html>
