@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نونو بايتس | طعم يفرحهم ويطمنك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --primary: #0B4F6C;
+            --secondary: #4FA8D8;
+            --accent: #F4E3C5;
+            --bg: #F9FBFC;
+            --text: #333;
+            --white: #fff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        #loader {
+            position: fixed; inset: 0; background: var(--bg); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.5s;
+        }
+        #loader img { width: 100px; animation: bounce 1s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: var(--white); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000; flex-wrap: wrap;
+        }
+        .logo img { height: 50px; }
+        nav { display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a {
+            text-decoration: none; color: var(--primary); font-weight: 700;
+            padding: 5px 10px; cursor: pointer; transition: 0.3s;
+        }
+        nav a:hover, nav a.active { color: var(--secondary); border-bottom: 2px solid var(--secondary); }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        button {
+            padding: 8px 15px; border: none; border-radius: 20px;
+            font-family: inherit; font-weight: bold; cursor: pointer;
+            background: var(--accent); color: var(--primary); transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); }
+        .btn-cart { background: var(--primary); color: var(--white); }
+
+        .page { display: none; padding: 40px 5%; min-height: 80vh; }
+        .page.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero { display: flex; align-items: center; justify-content: space-between; min-height: 60vh; flex-wrap: wrap; gap: 20px; }
+        .hero-text h1 { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
+        .hero-text p { font-size: 1.2rem; color: #666; margin-bottom: 25px; max-width: 500px; }
+        .hero-img img { width: 100%; max-width: 350px; filter: drop-shadow(0 15px 20px rgba(0,0,0,0.1)); }
+        .btn-primary { background: var(--primary); color: var(--white); padding: 12px 30px; border-radius: 30px; font-size: 1.1rem; border: none; cursor: pointer; }
+        .btn-primary:hover { background: var(--secondary); }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+        .product-card {
+            background: var(--white); padding: 20px; border-radius: 20px; text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; max-width: 150px; margin-bottom: 10px; }
+        .product-card h3 { color: var(--primary); margin-bottom: 5px; }
+        .price { color: var(--secondary); font-weight: 800; font-size: 1.2rem; margin-bottom: 5px; }
+        .age-tag { background: var(--accent); color: var(--primary); padding: 3px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+
+        .filter-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-bar input { padding: 10px; border-radius: 20px; border: 2px solid #ddd; font-family: inherit; width: 250px; }
+        .filter-bar button.active-filter { background: var(--secondary); color: white; }
+
+        .product-details { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; align-items: flex-start; background: white; padding: 30px; border-radius: 20px; max-width: 900px; margin: 0 auto; }
+        .product-details img { width: 300px; max-width: 100%; border-radius: 20px; }
+        .details-text { flex: 1; min-width: 250px; }
+        .details-text h2 { color: var(--primary); margin-bottom: 10px; }
+        .qty-control { display: flex; align-items: center; gap: 15px; margin: 20px 0; }
+        .qty-control button { padding: 5px 15px; font-size: 1.2rem; }
+
+        .about-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
+        .about-content h3 { color: var(--secondary); margin: 20px 0 10px; }
+        .about-content ul { padding-inline-start: 20px; }
+        .about-content li { margin-bottom: 10px; }
+        .slogan { text-align: center; font-size: 1.5rem; color: var(--primary); margin-top: 30px; font-weight: bold; }
+
+        .contact-form { max-width: 500px; margin: 20px auto; display: flex; flex-direction: column; gap: 10px; }
+        .contact-form input, .contact-form textarea { padding: 12px; border: 2px solid #eee; border-radius: 10px; font-family: inherit; }
+        .contact-form textarea { height: 100px; resize: vertical; }
+
+        .nutrition-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
+        .nutrition-content h3 { color: var(--secondary); margin: 20px 0 10px; }
+        .nutrition-content ul { padding-inline-start: 20px; margin-bottom: 20px; }
+
+        .cart-sidebar {
+            position: fixed; top: 0; right: -350px; width: 300px; height: 100%;
+            background: var(--white); box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            z-index: 2000; padding: 20px; transition: 0.3s; display: flex; flex-direction: column;
+        }
+        body[dir="rtl"] .cart-sidebar { right: auto; left: -350px; }
+        .cart-sidebar.open { right: 0; }
+        body[dir="rtl"] .cart-sidebar.open { left: 0; }
+        .cart-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        #cartItems { flex: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .cart-footer { border-top: 2px solid #eee; padding-top: 20px; }
+
+        .toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3000; }
+        .toast { background: var(--primary); color: white; padding: 10px 20px; border-radius: 10px; margin-bottom: 10px; animation: fadeIn 0.3s; }
+
+        #backToTop {
+            position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
+            border-radius: 50%; background: var(--primary); color: white; font-size: 20px;
+            display: none; justify-content: center; align-items: center; z-index: 1500;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; border: none;
+        }
+        body[dir="rtl"] #backToTop { right: auto; left: 20px; }
+
+        .newsletter { text-align: center; padding: 40px 5%; background: var(--accent); border-radius: 20px; margin-top: 40px; }
+        .newsletter input { padding: 10px; border-radius: 20px; border: none; width: 250px; font-family: inherit; margin-bottom: 10px; }
+        .newsletter button { border-radius: 20px; padding: 10px 20px; }
+
+
+        .section-title { text-align: center; color: var(--primary); font-size: 2rem; margin-bottom: 8px; }
+        .section-sub { text-align: center; color: #666; max-width: 620px; margin: 0 auto 30px; line-height: 1.7; }
+        .why { margin-top: 40px; padding: 40px 20px; border-radius: 30px; background: linear-gradient(160deg, #eaf6fc, #fdf6e9); }
+        .why-grid, .doctors-grid { display: grid; gap: 20px; max-width: 1100px; margin: 0 auto; }
+        .why-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+        .why-card, .doctor-card, .tip-card { background: var(--white); border-radius: 20px; padding: 25px; box-shadow: 0 8px 20px rgba(11,79,108,0.07); }
+        .why-card { text-align: center; border-top: 5px solid var(--secondary); transition: 0.3s; line-height: 1.7; }
+        .why-card:hover { transform: translateY(-6px); }
+        .why-icon { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+        .why-card h3, .doctor-card h3, .tip-card h3 { color: var(--primary); margin-bottom: 8px; }
+        .story { max-width: 750px; margin: 0 auto; }
+        .story-step { position: relative; background: var(--white); border-radius: 20px; padding: 25px; margin-bottom: 25px; line-height: 2; font-size: 1.1rem; border-inline-start: 6px solid var(--secondary); box-shadow: 0 8px 20px rgba(11,79,108,0.07); }
+        .story-step h3 { color: var(--secondary); margin-bottom: 5px; }
+        .tips { display: grid; gap: 15px; margin: 30px 0; }
+        .doctors-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .doctor-card { text-align: center; display: flex; flex-direction: column; align-items: center; line-height: 1.7; }
+        .doctor-photo { width: 130px; height: 130px; border-radius: 50%; overflow: hidden; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 15px; position: relative; }
+        .doctor-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .doctor-card p { color: #666; margin-bottom: 18px; flex: 1; }
+        a.btn-primary { text-decoration: none; display: inline-block; }
+        footer { background: var(--primary); color: var(--white); padding: 35px 5% 90px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; margin: 15px 0; }
+        footer a { color: var(--white); text-decoration: none; font-weight: 700; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-text p { margin: 0 auto 20px; }
+            nav { display: none; width: 100%; }
+            nav.mobile-active { display: flex; flex-direction: column; text-align: center; margin-top: 10px; gap: 10px; }
+            .menu-toggle { display: block; font-size: 1.5rem; background: none; color: var(--primary); padding: 0; border: none; }
+            .product-details { flex-direction: column; align-items: center; text-align: center; }
+        }
+        @media (min-width: 769px) {
+            .menu-toggle { display: none; }
+        }
+
+        /* الأرنب المتحرك: غيّر 18s للسرعة، و 85px للحجم */
+        .walker { position: fixed; bottom: 5px; left: 0; width: 85px; z-index: 900; pointer-events: none; direction: ltr; animation: walk 18s linear infinite; }
+        .walker-hop { display: block; text-align: center; font-size: 70px; line-height: 1; animation: hop 0.6s ease-in-out infinite; }
+        .walker-hop img { width: 100%; display: block; }
+        @keyframes walk { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(100vw - 120px)); } }
+        @keyframes hop { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-28px) rotate(6deg); } }
+        @media (max-width: 768px) { .walker { width: 60px; } .walker-hop { font-size: 48px; } @keyframes walk { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(calc(100vw - 75px)); } } }
+        @media (prefers-reduced-motion: reduce) { .walker { display: none; } }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <img src="mascot.png" alt="Loading">
+        <p>جاري التحميل...</p>
+    </div>
+
+    <header>
+        <div class="logo"><img src="logo.png" alt="نونو بايتس"></div>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <nav id="mainNav">
+            <a onclick="showPage('home', this)" class="active" data-en="Home">الرئيسية</a>
+            <a onclick="showPage('products', this)" data-en="Products">المنتجات</a>
+            <a onclick="showPage('nutrition', this)" data-en="Nutrition Guide">دليل التغذية</a>
+            <a onclick="showPage('about', this)" data-en="About Us">من نحن</a>
+            <a onclick="showPage('story', this)" data-en="Our Story">حكايتنا</a>
+            <a onclick="showPage('consult', this)" data-en="Consultations">استشارات الأطفال</a>
+            <a onclick="showPage('contact', this)" data-en="Contact Us">اتصل بنا</a>
+        </nav>
+        <div class="header-actions">
+            <button id="langSwitch" onclick="toggleLang()">EN</button>
+            <button class="btn-cart" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+        </div>
+    </header>
+
+    <main>
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <div class="hero-text">
+                    <h1 id="heroTitle" data-en="Nono Bites, a choice they love and you can trust">نونو بايتس اختيار يفرحهم ويطمنك</h1>
+                    <p id="heroDesc" data-en="Discover our delicious 100% natural fruit and vegetable purees, made with love for your little ones.">اكتشف ألذ أنواع المهروس الطبيعية 100% من الفواكه والخضروات. صنعت بحب لصغارك.</p>
+                    <button class="btn-primary" onclick="showPage('products', this)" id="heroBtn" data-en="Shop Now">تسوق الآن</button>
+                </div>
+                <div class="hero-img"><img src="mascot.png" alt="نونو بايتس" id="mascot"></div>
+            </div>
+            <div class="why">
+                <h2 class="section-title" data-en="Why Nono Bites?">ليه نونو بايتس؟</h2>
+                <p class="section-sub" data-en="We care about every detail, to be part of your baby's food journey.">كل تفصيلة بنهتم بيها علشان نكون جزء من رحلة تغذية طفلك بكل حب واهتمام.</p>
+                <div class="why-grid">
+                    <div class="why-card"><span class="why-icon">🥕</span><h3 data-en="Carefully chosen ingredients">مكونات مختارة بعناية</h3><p data-en="We choose ingredients suited to your baby's meals, with care for quality at every step.">نهتم باختيار مكونات مناسبة لوجبات نونو، مع الحرص على الجودة في كل خطوة.</p></div>
+                    <div class="why-card"><span class="why-icon">💙</span><h3 data-en="Made with love">مصنوع بحب</h3><p data-en="We prepare every meal with care and attention, just as you would for your child.">كل وجبة بنحضّرها بعناية واهتمام، زي ما بتعملي لطفلك بالظبط.</p></div>
+                    <div class="why-card"><span class="why-icon">🌈</span><h3 data-en="Variety for your baby">تنوع يناسب طفلك</h3><p data-en="A range of meals that helps your baby discover new flavours.">وجبات متنوعة تساعد طفلك يكتشف نكهات جديدة خلال رحلة التغذية.</p></div>
+                    <div class="why-card"><span class="why-icon">⏱️</span><h3 data-en="Easy for every mum">سهولة لكل أم</h3><p data-en="Ready meals that save you time and effort, so you can be closer to your child.">وجبات جاهزة تساعدك توفري وقتك ومجهودك وتكوني أقرب لطفلك في كل لحظة.</p></div>
+                </div>
+            </div>
+            <div class="newsletter">
+                <h3 id="newsTitle" data-en="Subscribe to our Newsletter">اشترك في نشرتنا البريدية</h3>
+                <p id="newsDesc" data-en="Get the latest updates and nutrition tips.">ليصلك كل جديد عن منتجاتنا ونصائح التغذية.</p>
+                <div style="margin-top:15px;">
+                    <input type="email" placeholder="بريدك الإلكتروني" id="newsInput" data-en-ph="Your email">
+                    <button class="btn-primary" onclick="alert('تم الاشتراك بنجاح!')" id="newsBtn" data-en="Subscribe">اشترك</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-products" class="page">
+            <h2 id="prodTitle" data-en="Our Products" style="text-align:center; color:var(--primary); margin-bottom:20px;">منتجاتنا</h2>
+            <div class="filter-bar">
+                <input type="text" id="searchInput" data-en-ph="Search for a product..." placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
+                <button onclick="filterCategory('all', this)" class="active-filter" id="btnAll" data-en="All">الكل</button>
+                <button onclick="filterCategory('fruit', this)" id="btnFruit" data-en="Fruits">فواكه</button>
+                <button onclick="filterCategory('veg', this)" id="btnVeg" data-en="Vegetables">خضروات</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <section id="page-details" class="page">
+            <div class="product-details" id="detailsContainer"></div>
+        </section>
+
+        <section id="page-nutrition" class="page">
+            <h2 id="nutTitle" data-en="Nutrition Guide" style="text-align:center; color:var(--primary); margin-bottom:20px;">دليل التغذية</h2>
+            <div class="nutrition-content">
+                <h3 data-en="Feeding stages:">مراحل تغذية الطفل:</h3>
+                <ul>
+                    <li data-en="<strong>6 to 8 months:</strong> Introduce fruits and light proteins."><strong>من 6 إلى 8 أشهر:</strong> إدخال الفواكه والبروتينات الخفيفة.</li>
+                    <li data-en="<strong>8 to 12 months:</strong> More variety and soft foods."><strong>من 8 إلى 12 شهراً:</strong> زيادة التنوع وتقديم الأطعمة الطرية.</li>
+                </ul>
+                <h3 data-en="Benefits of fruit and vegetables:">فوائد الفواكه والخضروات:</h3>
+                <p data-en="Rich in vitamins, minerals and fibre that support healthy growth and immunity.">غنية بالفيتامينات والمعادن والألياف التي تساعد على النمو السليم وتعزيز المناعة.</p>
+                <div class="tips">
+                    <div class="tip-card"><h3 data-en="How do I start the first meal?">إزاي أبدأ أول وجبة للنونو؟</h3><p data-en="Start with small amounts of age-appropriate food, introduce new foods gradually and watch how your baby accepts them.">ابدئي بكميات صغيرة من الأكل المناسب لعمره وقدّمي الأطعمة الجديدة تدريجيًا مع ملاحظة تقبّله لها.</p></div>
+                    <div class="tip-card"><h3 data-en="Why iron matters">أهمية الحديد في تغذية الطفل</h3><p data-en="Iron is essential for growth. At Nono Bites you will find meals with iron sources such as meat and lentils, to help meet your baby's needs.">الحديد ضروري لنمو الطفل، وفي نونو بايتس هتلاقي وجبات متنوعة غنية بمصادر الحديد، زي اللحوم والعدس، عشان تساعدك توفري لنونو تغذية مناسبة لاحتياجاته.</p></div>
+                    <div class="tip-card"><h3 data-en="How do I choose the right texture?">إزاي أختار القوام المناسب للأكل؟</h3><p data-en="<strong>6 to 8 months:</strong> Pureed or soft foods.<br><strong>8 to 12 months:</strong> Thicker foods and small soft pieces that suit your baby's eating ability."><strong>من 6 إلى 8 شهور:</strong> أطعمة مهروسة أو طرية.<br><strong>من 8 إلى 12 شهرًا:</strong> أطعمة أكثر تماسكًا وقطع طرية صغيرة مناسبة لقدرة الطفل على الأكل.</p></div>
+                </div>
+                <p style="margin-top:20px; font-style:italic; color:#777;" data-en="*General educational information; it does not replace advice from your paediatrician.">*هذه المعلومات تعليمية عامة ولا تغني عن استشارة طبيب الأطفال.</p>
+            </div>
+        </section>
+
+        <section id="page-about" class="page">
+            <h2 id="aboutTitle" data-en="About Us | Nono Bites" style="text-align:center; color:var(--primary); margin-bottom:20px;">من نحن | نونو بايتس</h2>
+            <div class="about-content">
+                <p data-en="<strong>Nono Bites</strong> is a brand offering natural, healthy and safe meals for babies from 6 months to 1 year, using high-quality ingredients for balanced nutrition in their early stages."><strong>نونو بايتس</strong> علامة تجارية متخصصة في تقديم وجبات طبيعية وصحية وآمنة للأطفال من عمر 6 أشهر إلى سنة، باستخدام مكونات عالية الجودة لتوفير تغذية متوازنة تناسب مراحل نموهم الأولى.</p>
+                <p data-en="We aim to provide varied, easy-to-use and affordable meals that help mothers offer healthy, trusted food and build good eating habits from an early age.">بنهدف لتوفير وجبات متنوعة وسهلة الاستخدام وبأسعار مناسبة، تساعد الأمهات على تقديم تغذية صحية وموثوقة لأطفالهن، ونساهم في بناء عادات غذائية صحية منذ الصغر.</p>
+                <h3 data-en="Our Vision:">رؤيتنا:</h3>
+                <p data-en="To be the first choice for mothers looking for healthy, safe and varied meals, and to help build good eating habits from an early age.">أن نكون الاختيار المفضل للأمهات الباحثات عن وجبات صحية وآمنة ومتنوعة لأطفالهن، ونساهم في بناء عادات غذائية صحية منذ الصغر.</p>
+                <h3 data-en="Our Mission:">رسالتنا:</h3>
+                <p data-en="To offer natural, healthy, safe and varied meals for babies from 6 months to 1 year, with high-quality ingredients, fair prices and trusted, easy-to-use products that meet their needs as they grow.">نسعى إلى تقديم وجبات طبيعية وصحية وآمنة ومتنوعة للأطفال من عمر 6 أشهر إلى سنة باستخدام مكونات عالية الجودة وبأسعار مناسبة ومنتجات موثوقة وسهلة الاستخدام مع الحرص على توفير تغذية متوازنة تلبي احتياجاتهم في مراحل نموهم الأولى.</p>
+                <h3 data-en="Our Values:">قيمنا:</h3>
+                <ul>
+                    <li data-en="<strong>Quality and safety:</strong> Safe, high-quality products with suitable ingredients and proper manufacturing and storage standards."><strong>الجودة والأمان:</strong> الحرص على تقديم منتجات آمنة وعالية الجودة من خلال اختيار مكونات مناسبة للأطفال والالتزام بمعايير التصنيع والتخزين.</li>
+                    <li data-en="<strong>Trust and transparency:</strong> Clear information about ingredients, nutritional values and products."><strong>الثقة والشفافية:</strong> بناء علاقة قائمة على الثقة مع الأمهات من خلال الوضوح في عرض المكونات والقيم الغذائية والمعلومات الخاصة بالمنتجات.</li>
+                    <li data-en="<strong>Care for the child:</strong> The child's needs and safety come first at every stage of growth."><strong>الاهتمام بالطفل:</strong> وضع احتياجات الطفل وسلامته في مقدمة الأولويات، مع مراعاة مراحل نموه ومتطلباته الغذائية المختلفة.</li>
+                    <li data-en="<strong>Responsibility and innovation:</strong> Caring for children's health and mothers' awareness, with varied and practical products."><strong>المسؤولية والابتكار:</strong> تحمل المسؤولية تجاه صحة الأطفال ووعي الأمهات، مع تطوير منتجات متنوعة تلبي احتياجات الأطفال وتوفر للأمهات حلولًا غذائية عملية.</li>
+                </ul>
+                <p class="slogan" data-en="Nono Bites.. a taste they love and you can trust.">نونو بايتس.. طعم يفرحهم ويطمنك.</p>
+            </div>
+        </section>
+
+        <section id="page-story" class="page">
+            <h2 class="section-title" data-en="The Nono Bites Story">حكاية نونو بايتس</h2>
+            <div class="story" style="margin-top:25px;">
+                <div class="story-step"><h3>🌱 <span data-en="The beginning">البداية</span></h3><p data-en="Nono Bites began when we saw the challenges mothers face when introducing food, especially with little time and uncertainty about which meals to choose.">بدأت حكاية نونو بايتس من إدراكنا للتحديات التي تواجه الأمهات عند بدء إدخال الطعام لأطفالهن، خاصةً مع ضيق الوقت وحيرة اختيار الوجبات المناسبة.</p></div>
+                <div class="story-step"><h3>💡 <span data-en="The idea">الفكرة</span></h3><p data-en="So came our idea: 100% natural, healthy and nourishing meals for babies from 6 months to 1 year.">ومن هنا جاءت فكرتنا لتقديم وجبات أطفال طبيعية 100%، صحية ومغذية، مخصصة للأطفال من عمر 6 أشهر إلى سنة.</p></div>
+                <div class="story-step"><h3>🤝 <span data-en="Our promise">وعدنا</span></h3><p data-en="Combining nutrition, quality and safety, to give every mother peace of mind and every child a healthy, balanced start.">تجمع بين القيمة الغذائية والجودة والأمان، لتمنح كل أم راحة البال وتساعد طفلها على بداية غذائية صحية ومتوازنة.</p></div>
+                <p class="slogan" data-en="Nono Bites.. a taste they love and you can trust.">نونو بايتس.. طعم يفرحهم ويطمنك.</p>
+            </div>
+        </section>
+
+        <section id="page-consult" class="page">
+            <h2 class="section-title" data-en="Child & Nutrition Consultations">استشارات الأطفال والتغذية</h2>
+            <p class="section-sub" data-en="Choose a specialist and message us on WhatsApp to arrange a consultation.">اختاري المتخصص وابعتيلنا على واتساب لتنسيق الاستشارة.</p>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-photo">👩‍⚕️<img src="doctor-dina.jpg" alt="د. دينا محمد عبد الحميد" onerror="this.remove()"></div>
+                    <h3 data-en="Dr. Dina Mohamed Abdelhamid">د. دينا محمد عبد الحميد</h3>
+                    <p data-en="Nutrition doctor, National Nutrition Institute">دكتورة التغذية بالمعهد القومي للتغذية</p>
+                    <a class="btn-primary" href="https://wa.me/201154437607?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%AF.%20%D8%AF%D9%8A%D9%86%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF" target="_blank" rel="noopener" data-en="Book a consultation">احجزي استشارة</a>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-photo">👨‍⚕️<img src="doctor-basem.jpg" alt="د. باسم الجمل" onerror="this.remove()"></div>
+                    <h3 data-en="Dr. Basem El-Gamal">د. باسم الجمل</h3>
+                    <p data-en="Specialist, General Authority for Reconstruction Projects and Agricultural Development">متخصص في الهيئة العامة لمشروعات التعمير والتنمية الزراعية</p>
+                    <a class="btn-primary" href="https://wa.me/201154437607?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%AF.%20%D8%A8%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%AC%D9%85%D9%84" target="_blank" rel="noopener" data-en="Book a consultation">احجزي استشارة</a>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-photo">👩‍⚕️<img src="doctor-sara.jpg" alt="د. سارة ممدوح" onerror="this.remove()"></div>
+                    <h3 data-en="Dr. Sara Mamdouh">د. سارة ممدوح</h3>
+                    <p data-en="Paediatrics">تخصص أطفال</p>
+                    <a class="btn-primary" href="https://wa.me/201154437607?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%AF.%20%D8%B3%D8%A7%D8%B1%D8%A9%20%D9%85%D9%85%D8%AF%D9%88%D8%AD" target="_blank" rel="noopener" data-en="Book a consultation">احجزي استشارة</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-contact" class="page">
+            <h2 id="contactTitle" data-en="Contact Us" style="text-align:center; color:var(--primary); margin-bottom:20px;">اتصل بنا</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="الاسم" id="formName" data-en-ph="Name">
+                <input type="email" placeholder="البريد الإلكتروني" id="formEmail" data-en-ph="Email">
+                <textarea placeholder="رسالتك" id="formMsg" data-en-ph="Your message"></textarea>
+                <button type="button" class="btn-primary" onclick="alert('تم إرسال رسالتك بنجاح!')" id="formBtn" data-en="Send">إرسال</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <h3 data-en="Contact us">تواصلوا معنا</h3>
+        <div class="footer-links">
+            <a href="tel:1645">📞 <span data-en="Hotline">الرقم الساخن</span>: <bdi>1645</bdi></a>
+            <a href="https://wa.me/201154437607" target="_blank" rel="noopener">💬 <span data-en="WhatsApp">واتساب</span>: <bdi>01154437607</bdi></a>
+            <a href="mailto:hello@nunubites.com">✉️ <bdi>hello@nunubites.com</bdi></a>
+        </div>
+        <p data-en="Follow us">تابعونا على منصات التواصل الاجتماعي</p>
+        <div class="footer-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+        </div>
+    </footer>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2 id="cartTitle" data-en="Shopping Cart">سلة المشتريات</h2>
+            <button onclick="toggleCart()">X</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-footer">
+            <h3 id="totalText"><span data-en="Total: ">الإجمالي: </span><span id="cartTotal">0</span></h3>
+            <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="checkout()" id="checkoutBtn" data-en="Checkout">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <button id="backToTop" onclick="window.scrollTo(0,0)">↑</button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="walker" aria-hidden="true"><div><span class="walker-hop"><img src="mascot.png" alt=""></span></div></div>
+
+    <script>
+        const productsData = [
+            { id: 1, nameAr: 'تفاح وموز', nameEn: 'Apple & Banana', priceAr: 150, priceEn: 150, ageAr: 'من 6 شهور', ageEn: '6+ Months', cat: 'fruit', img: 'product1.png', descAr: 'مزيج طبيعي من التفاح والموز الطازج.', descEn: 'A natural blend of fresh apples and bananas.', ingAr: 'تفاح طازج، موز طازج، ماء.', ingEn: 'Fresh Apple, Fresh Banana, Water.' },
+            { id: 2, nameAr: 'خضروات مشكلة', nameEn: 'Mixed Veggies', priceAr: 175, priceEn: 175, ageAr: 'من 8 شهور', ageEn: '8+ Months', cat: 'veg', img: 'product2.png', descAr: 'خضروات طازجة مهروسة للأطفال.', descEn: 'Fresh pureed vegetables for babies.', ingAr: 'جزر، بطاطا، كوسة، ماء.', ingEn: 'Carrot, Potato, Zucchini, Water.' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentLang = 'ar';
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let detailQty = 1;
+
+        // هنا السر: العملة بقت ثابتة "ج.م" مهما كانت اللغة
+        function getCurrency() { return ' ج.م'; }
+        function getPrice(p) { return currentLang === 'ar' ? p.priceAr : p.priceEn; }
+        function getName(p) { return currentLang === 'ar' ? p.nameAr : p.nameEn; }
+
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
+                initAnimations();
+            }, 1000);
+            renderProducts();
+            updateCartUI();
+        };
+
+        function initAnimations() {
+            if(typeof gsap !== 'undefined') {
+                gsap.from("#mascot", { duration: 1.5, y: 100, opacity: 0, ease: "bounce.out" });
+                gsap.to("#mascot", { duration: 2, y: -15, repeat: -1, yoyo: true, ease: "power1.inOut", delay: 1.5 });
+            }
+        }
+
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            if (element) element.classList.add('active');
+            if(window.innerWidth < 769) document.getElementById('mainNav').classList.remove('mobile-active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleMenu() { document.getElementById('mainNav').classList.toggle('mobile-active'); }
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const body = document.body;
+            const btn = document.getElementById('langSwitch');
+            
+            const ar = currentLang === 'ar';
+            document.documentElement.lang = currentLang;
+            body.setAttribute('dir', ar ? 'rtl' : 'ltr');
+            body.style.fontFamily = ar ? "'Tajawal', sans-serif" : "'Nunito', sans-serif";
+            btn.innerText = ar ? 'EN' : 'عربي';
+            // أي عنصر عليه data-en بيتترجم تلقائي
+            document.querySelectorAll('[data-en]').forEach(el => {
+                if (el.dataset.ar === undefined) el.dataset.ar = el.innerHTML;
+                el.innerHTML = ar ? el.dataset.ar : el.dataset.en;
+            });
+            document.querySelectorAll('[data-en-ph]').forEach(el => {
+                if (el.dataset.arPh === undefined) el.dataset.arPh = el.placeholder;
+                el.placeholder = ar ? el.dataset.arPh : el.dataset.enPh;
+            });
+            renderProducts(); 
+            updateCartUI();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            const filtered = productsData.filter(p => {
+                const matchCat = currentFilter === 'all' || p.cat === currentFilter;
+                const name = getName(p);
+                const matchSearch = name.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#999;">${currentLang === 'ar' ? 'لا توجد منتجات مطابقة' : 'No products found'}</p>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card" onclick="openDetails(${p.id})">
+                        <img src="${p.img}" alt="${getName(p)}">
+                        <h3>${getName(p)}</h3>
+                        <p class="price">${getPrice(p)}${getCurrency()}</p>
+                        <span class="age-tag">${currentLang === 'ar' ? p.ageAr : p.ageEn}</span>
+                        <br>
+                        <button class="btn-primary" onclick="event.stopPropagation(); addToCart(${p.id}, 1)">${currentLang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}</button>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts() { currentSearch = document.getElementById('searchInput').value; renderProducts(); }
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active-filter'));
+            btn.classList.add('active-filter');
+            currentFilter = cat;
+            renderProducts();
+        }
+
+        function openDetails(id) {
+            const p = productsData.find(item => item.id === id);
+            const container = document.getElementById('detailsContainer');
+            detailQty = 1;
+            container.innerHTML = `
+                <img src="${p.img}" alt="${getName(p)}">
+                <div class="details-text">
+                    <h2>${getName(p)}</h2>
+                    <p>${currentLang === 'ar' ? p.descAr : p.descEn}</p>
+                    <p class="price" style="font-size:1.5rem;">${getPrice(p)}${getCurrency()}</p>
+                    <span class="age-tag">${currentLang === 'ar' ? p.ageAr : p.ageEn}</span>
+                    <h4 style="margin-top:15px;">${currentLang === 'ar' ? 'المكونات:' : 'Ingredients:'}</h4>
+                    <p>${currentLang === 'ar' ? p.ingAr : p.ingEn}</p>
+                    <div class="qty-control">
+                        <button onclick="changeQty(-1)">-</button>
+                        <span id="detailQty">1</span>
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                    <button class="btn-primary" style="width:100%;" onclick="addToCart(${p.id}, detailQty)">${currentLang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}</button>
+                </div>
+            `;
+            showPage('details', null);
+        }
+
+        function changeQty(val) {
+            detailQty = Math.max(1, detailQty + val);
+            document.getElementById('detailQty').innerText = detailQty;
+        }
+
+        function addToCart(id, qty) {
+            const p = productsData.find(item => item.id === id);
+            for(let i=0; i<qty; i++) {
+                cart.push({ id: p.id, name: getName(p), price: getPrice(p) });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(currentLang === 'ar' ? `تمت إضافة ${getName(p)} إلى السلة!` : `${getName(p)} added to cart!`);
+            if(typeof gsap !== 'undefined') gsap.fromTo("#mascot", { rotation: -10 }, { rotation: 10, duration: 0.1, yoyo: true, repeat: 3 });
+        }
+
+        function updateCartUI() {
+            const count = document.getElementById('cartCount');
+            const items = document.getElementById('cartItems');
+            const total = document.getElementById('cartTotal');
+            count.innerText = cart.length;
+            items.innerHTML = '';
+            let sum = 0;
+            cart.forEach((item, index) => {
+                sum += item.price;
+                items.innerHTML += `<div class="cart-item">
+                    <span>${getName(productsData.find(p => p.id === item.id))}</span>
+                    <span>${item.price}${getCurrency()} <button onclick="removeFromCart(${index})" style="background:red; color:white; padding:2px 5px; font-size:10px;">X</button></span>
+                </div>`;
+            });
+            total.innerText = sum.toFixed(2) + getCurrency();
+            if(cart.length === 0) items.innerHTML = currentLang === 'ar' ? '<p style="text-align:center; color:#999;">السلة فارغة</p>' : '<p style="text-align:center; color:#999;">Cart is empty</p>';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); }
+
+        function checkout() {
+            if(cart.length === 0) {
+                showToast(currentLang === 'ar' ? 'السلة فارغة!' : 'Cart is empty!');
+                return;
+            }
+            alert(currentLang === 'ar' ? 'تم استلام طلبك بنجاح! شكراً لك.' : 'Order placed successfully! Thank you.');
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+            toggleCart();
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        window.onscroll = function() {
+            const btn = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) btn.style.display = 'flex';
+            else btn.style.display = 'none';
+        };
+    </script>
+</body>
+</html>
